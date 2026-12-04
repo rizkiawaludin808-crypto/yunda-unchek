@@ -4,17 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ADMIN — YUNDA UNCHEK</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  body { font-family: monospace; background: #0e0e10; color: white; padding: 20px; }
-  .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 20px; }
-  h2 { margin: 0; color: #ff5e3a; }
-  .order { background: #17171a; border: 1px solid #333; padding: 15px; border-radius: 8px; margin-bottom: 10px; }
-  .order p { margin: 5px 0; }
-  .status { font-weight: bold; color: #fbbf24; }
-  .status.sukses { color: #4ade80; }
-  button { padding: 8px 12px; margin-top: 10px; background: #4ade80; color: black; font-weight: bold; border: none; border-radius: 5px; cursor: pointer; }
-  button:hover { filter: brightness(1.1); }
-  .kosong { color: #aaa; text-align: center; margin-top: 50px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+  body { background: #121212; color: #fff; padding: 20px; }
+  .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; padding-bottom: 15px; margin-bottom: 20px; }
+  h2 { color: #ff5e3a; font-weight: 700; letter-spacing: 1px; }
+  .order { background: #1e1e1e; border: 1px solid #333; padding: 20px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+  .order p { margin: 8px 0; font-size: 14px; color: #d1d1d1; }
+  .order b { color: #fff; }
+  .status { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-top: 10px; }
+  .status.pending { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
+  .status.sukses { background: rgba(74, 222, 128, 0.2); color: #4ade80; }
+  button { padding: 10px 16px; margin-top: 15px; background: #4ade80; color: #121212; font-weight: 700; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+  button:hover { background: #3bcc6f; }
+  .kosong { color: #888; text-align: center; margin-top: 50px; font-style: italic; }
 </style>
 </head>
 <body>
@@ -49,8 +53,13 @@
       return;
     }
 
-    snapshot.forEach((doc) => {
-      const data = doc.data();
+    // Urutkan dari yang terbaru
+    const dataArr = [];
+    snapshot.forEach(doc => dataArr.push({ id: doc.id, data: doc.data() }));
+    dataArr.sort((a, b) => b.data.waktu.toMillis() - a.data.waktu.toMillis());
+
+    dataArr.forEach((item) => {
+      const data = item.data;
       const div = document.createElement('div');
       div.className = 'order';
       
@@ -58,19 +67,19 @@
       const isSukses = data.status === 'sukses';
       
       div.innerHTML = `
-        <p style="color:#aaa; font-size:12px;">${tgl}</p>
-        <p><b>${data.nama}</b> (${data.wa})</p>
-        <p>Pesanan: ${data.pesanan}</p>
-        <p>Harga: Rp ${data.harga.toLocaleString('id-ID')}</p>
-        <p class="status ${isSukses ? 'sukses' : ''}">Status: ${data.status.toUpperCase()}</p>
-        ${!isSukses ? `<button onclick="selesai('${doc.id}')">Tandai Sukses</button>` : ''}
+        <p style="color:#888; font-size:12px; margin-bottom:10px;">${tgl}</p>
+        <p>Nama: <b>${data.nama}</b> (${data.wa})</p>
+        <p>Pesanan: <b>${data.pesanan}</b></p>
+        <p>Harga: <b>Rp ${data.harga.toLocaleString('id-ID')}</b></p>
+        <p class="status ${isSukses ? 'sukses' : 'pending'}">${data.status.toUpperCase()}</p>
+        ${!isSukses ? `<button onclick="selesai('${item.id}')">Tandai Sukses</button>` : ''}
       `;
       list.appendChild(div);
     });
   });
 
   window.selesai = async function(id) {
-    if(confirm("Tandai pesanan ini sebagai SUKSES?")) {
+    if(confirm("Uang sudah masuk? Tandai pesanan ini SUKSES?")) {
       await updateDoc(doc(db, "pesanan", id), { status: "sukses" });
     }
   }
