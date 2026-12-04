@@ -7,74 +7,65 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #09090b;
-    --card-bg: rgba(24, 24, 27, 0.6);
-    --border: rgba(255, 255, 255, 0.08);
-    --primary: #ff5e3a;
-    --primary-hover: #ff7a5c;
-    --text-main: #f4f4f5;
-    --text-muted: #a1a1aa;
-    --success: #10b981;
+    --bg: #09090b; --card-bg: rgba(24, 24, 27, 0.6); --border: rgba(255, 255, 255, 0.08);
+    --primary: #ff5e3a; --primary-hover: #ff7a5c; --text-main: #f4f4f5;
+    --text-muted: #a1a1aa; --success: #10b981; --danger: #ef4444; --wa: #25D366;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
   body {
     background-color: var(--bg);
     background-image: radial-gradient(circle at 50% 0%, rgba(255, 94, 58, 0.15) 0%, transparent 50%);
-    color: var(--text-main);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+    color: var(--text-main); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px;
   }
   .card {
-    background: var(--card-bg);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--border);
-    padding: 32px;
-    border-radius: 24px;
-    width: 100%;
-    max-width: 440px;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    background: var(--card-bg); backdrop-filter: blur(16px); border: 1px solid var(--border);
+    padding: 32px; border-radius: 24px; width: 100%; max-width: 480px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
     animation: fadeIn 0.5s ease-out;
   }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
   h2 { font-weight: 800; font-size: 24px; text-align: center; margin-bottom: 24px; letter-spacing: -0.5px; }
   h2 span { color: var(--primary); }
   label { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; display: block; font-weight: 500; }
-  input {
-    width: 100%; padding: 14px 16px; margin-bottom: 20px;
-    background: rgba(0,0,0,0.4); color: var(--text-main);
-    border: 1px solid var(--border); border-radius: 12px; font-size: 15px;
-    transition: all 0.2s ease;
+  input, select {
+    width: 100%; padding: 14px 16px; margin-bottom: 16px; background: rgba(0,0,0,0.4); color: var(--text-main);
+    border: 1px solid var(--border); border-radius: 12px; font-size: 15px; transition: all 0.2s ease;
   }
-  input:focus {
-    border-color: var(--primary); outline: none;
-    box-shadow: 0 0 0 3px rgba(255, 94, 58, 0.2);
-    background: rgba(0,0,0,0.6);
-  }
+  input:focus, select:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(255, 94, 58, 0.2); background: rgba(0,0,0,0.6); }
+  input:invalid:not(:placeholder-shown) { border-color: var(--danger); }
   button {
-    width: 100%; padding: 16px; background: var(--primary); color: #fff;
-    font-weight: 600; font-size: 16px; border: none; border-radius: 12px;
-    cursor: pointer; transition: all 0.2s ease;
-    display: flex; justify-content: center; align-items: center; gap: 10px;
+    width: 100%; padding: 16px; background: var(--primary); color: #fff; font-weight: 600; font-size: 16px;
+    border: none; border-radius: 12px; cursor: pointer; transition: all 0.2s ease; display: flex; justify-content: center; align-items: center; gap: 10px;
   }
   button:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-1px); box-shadow: 0 10px 20px -10px var(--primary); }
   button:disabled { opacity: 0.7; cursor: not-allowed; }
   .spinner { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
+  
   #qrisArea { display: none; text-align: center; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); animation: slideUp 0.4s ease-out; }
   @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-  .total-box {
-    background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2);
-    padding: 16px; border-radius: 16px; margin-bottom: 20px;
+  
+  .success-message {
+    background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3);
+    padding: 16px; border-radius: 12px; margin-bottom: 24px;
   }
+  .success-message h3 { color: var(--success); font-weight: 700; font-size: 18px; margin-bottom: 8px; }
+  .success-message p { color: #d1d1d1; font-size: 14px; line-height: 1.5; }
+
+  .total-box { background: rgba(16, 185, 129, 0.05); border: 1px dashed rgba(16, 185, 129, 0.3); padding: 16px; border-radius: 16px; margin-bottom: 20px; cursor: pointer; transition: 0.2s; text-align: center;}
+  .total-box:hover { background: rgba(16, 185, 129, 0.1); }
   .total-label { font-size: 13px; color: var(--success); font-weight: 600; margin-bottom: 4px; }
   .total-nominal { font-size: 28px; font-weight: 800; color: #fff; }
   .qris-img-wrapper { background: #fff; padding: 12px; border-radius: 16px; display: inline-block; margin: 16px 0; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
   #qrisImage { width: 100%; max-width: 260px; display: block; border-radius: 8px; }
   .note { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+  
+  .btn-wa-float {
+    position: fixed; bottom: 20px; right: 20px; background: var(--wa); color: white;
+    width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center;
+    font-size: 32px; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); text-decoration: none; z-index: 99;
+    transition: transform 0.2s;
+  }
+  .btn-wa-float:hover { transform: scale(1.1); }
 </style>
 </head>
 <body>
@@ -82,16 +73,26 @@
   <h2>YUNDA <span>UNCHEK</span></h2>
   <div id="formArea">
     <label>Nama Pemesan</label>
-    <input type="text" id="buyerName" placeholder="Masukkan nama lengkap">
+    <input type="text" id="buyerName" placeholder="Masukkan nama lengkap" required>
     
-    <label>No WhatsApp</label>
-    <input type="tel" id="buyerPhone" placeholder="0812xxxxxx">
+    <label>Email</label>
+    <input type="email" id="buyerEmail" placeholder="email@anda.com" required>
     
-    <label>Pesanan</label>
-    <input type="text" id="orderItem" placeholder="Cth: Uncek Spesial Level 5">
+    <label>Jenis Uncek</label>
+    <select id="orderItem">
+      <option value="Uncek Spesial">Uncek Spesial (Rp 25.000)</option>
+      <option value="Uncek Jumbo">Uncek Jumbo (Rp 40.000)</option>
+      <option value="Uncek Mix">Uncek Mix (Rp 30.000)</option>
+    </select>
     
-    <label>Total Harga (Rp)</label>
-    <input type="number" id="orderPrice" placeholder="Cth: 50000">
+    <label>Jumlah Porsi</label>
+    <input type="number" id="orderQty" value="1" min="1" placeholder="Cth: 1" oninput="updatePrice()">
+    
+    <label>Kode Promo (Opsional)</label>
+    <input type="text" id="promoCode" placeholder="Cth: YUNDA10" oninput="applyPromo()" style="text-transform: uppercase;">
+    
+    <label>Total Harga (Min. Rp 20.000)</label>
+    <input type="number" id="orderPrice" placeholder="Otomatis terisi..." readonly style="color:#10b981; font-weight:bold; font-size:18px;">
     
     <button onclick="buatPesanan()" id="btnPesan">
       <span>Buat Pesanan & Bayar</span>
@@ -99,18 +100,29 @@
   </div>
 
   <div id="qrisArea">
-    <h3 style="color:var(--success); font-weight:600; margin-bottom: 12px;">✓ Pesanan Diterima</h3>
-    <div class="total-box">
-      <div class="total-label">Total Tagihan</div>
+    <div class="success-message">
+      <h3>🎉 Pesanan Berhasil!</h3>
+      <p>Terima kasih, <b id="konfirmasiNama">Pembeli</b>. Pesanan Anda akan segera diproses secepatnya setelah pembayaran diverifikasi.</p>
+    </div>
+
+    <div class="total-box" onclick="copyTotal()">
+      <div class="total-label">Total Tagihan (Klik untuk salin)</div>
       <div class="total-nominal" id="displayTotal">Rp 0</div>
     </div>
     <p class="note" style="margin-bottom: 8px;">Scan QRIS menggunakan m-banking atau e-wallet.</p>
     <div class="qris-img-wrapper">
       <img id="qrisImage" src="qris.jpg" alt="QRIS YUNDA UNCHEK">
     </div>
-    <p class="note" style="color:#fbbf24;">*Wajib ketik nominal sesuai tagihan. Pesanan diproses setelah admin verifikasi.</p>
+    <p class="note" style="color:#fbbf24;">*Wajib ketik nominal sesuai tagihan agar pesanan otomatis terdeteksi.</p>
+    
+    <button onclick="cetakStruk()" class="btn btn-email" style="background:#333; border:1px solid #444; margin-top:10px;">
+      🖨️ Cetak Struk Digital
+    </button>
   </div>
 </div>
+
+<!-- Tombol WA Floating -->
+<a href="#" id="btnWA" target="_blank" class="btn-wa-float">💬</a>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -128,36 +140,97 @@
 
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
+  let lastOrderData = null;
+  const WA_NUMBER = "6283137895684";
+  let basePrice = 0;
+
+  window.updatePrice = function() {
+    const item = document.getElementById('orderItem').value;
+    const qty = parseInt(document.getElementById('orderQty').value) || 1;
+    let hargaSatuan = 25000;
+    if (item === 'Uncek Jumbo') hargaSatuan = 40000;
+    if (item === 'Uncek Mix') hargaSatuan = 30000;
+    
+    basePrice = hargaSatuan * qty;
+    applyPromo();
+  }
+
+  window.applyPromo = function() {
+    const promo = document.getElementById('promoCode').value.toUpperCase();
+    let finalPrice = basePrice;
+    
+    if (promo === 'YUNDA10') {
+      finalPrice = basePrice * 0.9; // Diskon 10%
+    }
+    
+    document.getElementById('orderPrice').value = finalPrice;
+  }
+
+  document.getElementById('orderItem').addEventListener('change', updatePrice);
+  updatePrice();
 
   window.buatPesanan = async function() {
     const btn = document.getElementById('btnPesan');
     const nama = document.getElementById('buyerName').value;
-    const wa = document.getElementById('buyerPhone').value;
-    const pesanan = document.getElementById('orderItem').value;
-    const harga = document.getElementById('orderPrice').value;
+    const email = document.getElementById('buyerEmail').value;
+    const itemVal = document.getElementById('orderItem').value;
+    const qty = document.getElementById('orderQty').value;
+    const pesanan = itemVal + " (" + qty + " porsi)";
+    const promo = document.getElementById('promoCode').value.toUpperCase();
+    const harga = parseInt(document.getElementById('orderPrice').value);
 
-    if(!nama || !wa || !pesanan || !harga) {
-        alert("Isi semua data dengan lengkap, Bos!");
-        return;
-    }
+    if(!nama || !email || !pesanan || !harga) return alert("Isi semua data dengan lengkap, Bos!");
+    if(harga < 20000) return alert("Minimal transaksi adalah Rp 20.000!");
+    if(!email.includes('@')) return alert("Format email tidak valid!");
 
     btn.innerHTML = `<div class="spinner"></div><span>Memproses...</span>`;
     btn.disabled = true;
 
     try {
       await addDoc(collection(db, "pesanan"), {
-        nama: nama, wa: wa, pesanan: pesanan, harga: parseInt(harga), status: "pending", waktu: new Date()
+        nama, email, pesanan, promo: promo || '-', harga, status: "pending", waktu: new Date()
       });
       
+      lastOrderData = { nama, email, pesanan, harga };
+      const waText = `Halo Admin YUNDA UNCHEK, PESANAN ${pesanan} MOHON SEGERA DIPROSES.`;
+      document.getElementById('btnWA').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}`;
+      
+      document.getElementById('konfirmasiNama').innerText = nama;
       document.getElementById('formArea').style.display = 'none';
-      document.getElementById('displayTotal').innerText = "Rp " + parseInt(harga).toLocaleString('id-ID');
+      document.getElementById('displayTotal').innerText = "Rp " + harga.toLocaleString('id-ID');
       document.getElementById('qrisArea').style.display = 'block';
+      document.getElementById('qrisArea').scrollIntoView({ behavior: 'smooth' });
       
     } catch(e) {
       alert("Gagal konek ke Firebase: " + e.message);
       btn.innerHTML = `<span>Buat Pesanan & Bayar</span>`;
       btn.disabled = false;
     }
+  }
+
+  window.copyTotal = function() {
+    const text = document.getElementById('displayTotal').innerText;
+    navigator.clipboard.writeText(text).then(() => alert('Nominal berhasil disalin!'));
+  }
+
+  window.cetakStruk = function() {
+    const printWindow = window.open('', '', 'height=600,width=400');
+    printWindow.document.write('<html><head><title>Struk YUNDA UNCHEK</title>');
+    printWindow.document.write('<style>body{font-family:sans-serif; padding:20px;} h2{text-align:center;} p{margin:5px 0;} .line{border-bottom:1px dashed #000; margin:10px 0;}</style>');
+    printWindow.document.write('</head><body>');
+    printWindow.document.write('<h2>YUNDA UNCHEK</h2>');
+    printWindow.document.write('<p style="text-align:center; font-size:12px;">Terima kasih atas pesanan Anda</p>');
+    printWindow.document.write('<div class="line"></div>');
+    printWindow.document.write(`<p><b>Nama:</b> ${lastOrderData.nama}</p>`);
+    printWindow.document.write(`<p><b>Email:</b> ${lastOrderData.email}</p>`);
+    printWindow.document.write(`<p><b>Pesanan:</b> ${lastOrderData.pesanan}</p>`);
+    printWindow.document.write('<div class="line"></div>');
+    printWindow.document.write(`<p style="font-size:18px; font-weight:bold;">Total: Rp ${lastOrderData.harga.toLocaleString('id-ID')}</p>`);
+    printWindow.document.write('<div class="line"></div>');
+    printWindow.document.write('<p style="text-align:center; font-size:12px; margin-top:20px;">Pesanan diproses setelah pembayaran diverifikasi.</p>');
+    printWindow.document.write('</body></html>');
+    printWindow.document.close();
+    printWindow.print();
   }
 </script>
 </body>
