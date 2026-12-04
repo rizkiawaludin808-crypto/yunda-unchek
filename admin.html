@@ -3,283 +3,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ADMIN — YUNDA UNCHEK</title>
+<title>SUPER ADMIN — YUNDA UNCHEK</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-  :root {
-    --bg: #09090b; --card-bg: rgba(24, 24, 27, 0.8); --border: rgba(255, 255, 255, 0.08);
-    --primary: #ff5e3a; --text-main: #f4f4f5; --text-muted: #a1a1aa; --success: #10b981; --warning: #fbbf24; --danger: #ef4444;
-  }
+  :root { --bg: #09090b; --card-bg: rgba(24, 24, 27, 0.8); --border: rgba(255, 255, 255, 0.08); --primary: #ff5e3a; --text-main: #f4f4f5; --text-muted: #a1a1aa; --success: #10b981; --warning: #fbbf24; --danger: #ef4444; }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-  body {
-    background-color: var(--bg); background-image: radial-gradient(circle at 50% 0%, rgba(255, 94, 58, 0.1) 0%, transparent 40%);
-    color: var(--text-main); padding: 20px; min-height: 100vh;
-  }
-  .container { max-width: 900px; margin: 0 auto; }
-  .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 20px; }
-  h1 { font-weight: 800; font-size: 24px; letter-spacing: -0.5px; }
-  h1 span { color: var(--primary); }
-  
+  body { background-color: var(--bg); color: var(--text-main); padding: 20px; min-height: 100vh; display: none; }
+  .container { max-width: 1000px; margin: 0 auto; }
+  .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 24px; }
+  h1 { font-weight: 800; font-size: 24px; } h1 span { color: var(--primary); }
+  .logout-btn { background: transparent; border: 1px solid var(--danger); color: var(--danger); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .menu { display: flex; gap: 10px; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  .menu-btn { background: transparent; border: none; color: var(--text-muted); font-weight: 600; font-size: 15px; cursor: pointer; padding: 10px; border-bottom: 2px solid transparent; }
+  .menu-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+  .tab-content { display: none; } .tab-content.active { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
   .dashboard-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
   .stat-card { background: var(--card-bg); border: 1px solid var(--border); padding: 20px; border-radius: 16px; }
   .stat-card label { font-size: 13px; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 8px; }
-  .stat-card .value { font-size: 24px; font-weight: 800; color: var(--success); }
-  .stat-card .value.pending { color: var(--warning); }
-  .stat-card .value.total { color: var(--text-main); }
-
-  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-  .btn-tool { background: var(--card-bg); border: 1px solid var(--border); color: var(--text-main); padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
-  .btn-tool.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-  .btn-tool:hover:not(.active) { background: rgba(255,255,255,0.05); }
-  .search-input { flex-grow: 1; background: var(--card-bg); border: 1px solid var(--border); color: var(--text-main); padding: 8px 16px; border-radius: 8px; font-size: 13px; outline: none; }
-  .search-input:focus { border-color: var(--primary); }
-  
-  .btn-danger-tool { background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); color: var(--danger); }
-  .btn-danger-tool:hover { background: rgba(239, 68, 68, 0.2); }
-
-  .order-grid { display: grid; gap: 16px; }
-  .order-card { background: var(--card-bg); backdrop-filter: blur(12px); border: 1px solid var(--border); padding: 24px; border-radius: 20px; transition: transform 0.2s ease, border-color 0.2s ease; }
-  .order-card:hover { border-color: rgba(255,255,255,0.15); }
-  .order-card.pending { border-left: 4px solid var(--warning); }
-  .order-card.sukses { border-left: 4px solid var(--success); }
-  
-  .order-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
-  .order-time { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
-  .order-name { font-size: 18px; font-weight: 700; }
-  .order-contact { font-size: 14px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; margin-top: 4px; cursor: pointer; }
-  .order-contact:hover { color: var(--primary); }
-  .order-details { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; background: rgba(0,0,0,0.2); padding: 16px; border-radius: 12px; }
-  .detail-item label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
-  .detail-item .value { font-size: 15px; font-weight: 600; }
-  .price-highlight { color: var(--success); font-size: 18px; font-weight: 800; }
-  
-  .actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
-  .btn { padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; border: none; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
-  .btn-success { background: var(--success); color: #000; }
-  .btn-success:hover { background: #059669; transform: translateY(-1px); }
-  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
-  .btn-outline:hover { background: rgba(255,255,255,0.05); }
-  .btn-danger { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); }
-  .btn-danger:hover { background: rgba(239, 68, 68, 0.2); }
-  
-  .badge-status { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; display: inline-block; margin-bottom: 12px; }
-  .badge-status.pending { background: rgba(251, 191, 36, 0.15); color: var(--warning); }
-  .badge-status.sukses { background: rgba(16, 185, 129, 0.15); color: var(--success); }
-  .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+  .stat-card .value { font-size: 24px; font-weight: 800; color: var(--success); } .stat-card .value.pending { color: var(--warning); }
+  .chart-container { background: var(--card-bg); padding: 20px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 24px; }
+  .table-wrapper { overflow-x: auto; background: var(--card-bg); border-radius: 16px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  th, td { padding: 16px; border-bottom: 1px solid var(--border); font-size: 14px; } th { color: var(--text-muted); font-weight: 600; }
+  .badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+  .badge.pending { background: rgba(251, 191, 36, 0.15); color: var(--warning); } .badge.sukses { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+  .btn-sm { padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; border: none; }
+  .btn-success { background: var(--success); color: #000; } .btn-danger { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); }
+  .form-card { background: var(--card-bg); padding: 24px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 20px; }
+  .form-card input { width: 100%; padding: 12px; margin-bottom: 12px; background: #000; border: 1px solid #333; color: #fff; border-radius: 8px; }
+  .form-card button { background: var(--primary); color: #fff; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
 </style>
 </head>
 <body>
 <div class="container">
-  <div class="header">
-    <h1>YUNDA <span>UNCHEK</span> — ADMIN</h1>
+  <div class="header"><h1>YUNDA <span>UNCHEK</span> — SUPER ADMIN</h1><button class="logout-btn" onclick="logout()">Keluar</button></div>
+  <div class="menu">
+    <button class="menu-btn active" onclick="showTab('dashboard')">Dashboard</button>
+    <button class="menu-btn" onclick="showTab('pesanan')">Pesanan</button>
+    <button class="menu-btn" onclick="showTab('reseller')">Reseller</button>
   </div>
-
-  <div class="dashboard-stats">
-    <div class="stat-card">
-      <label>Total Omzet (Sukses)</label>
-      <div class="value" id="statOmzet">Rp 0</div>
+  <div id="tab-dashboard" class="tab-content active">
+    <div class="dashboard-stats">
+      <div class="stat-card"><label>Total Omzet</label><div class="value" id="statOmzet">Rp 0</div></div>
+      <div class="stat-card"><label>Pesanan Sukses</label><div class="value total" id="statSukses">0</div></div>
+      <div class="stat-card"><label>Menunggu Konfirmasi</label><div class="value pending" id="statPending">0</div></div>
     </div>
-    <div class="stat-card">
-      <label>Total Pesanan</label>
-      <div class="value total" id="statTotal">0</div>
-    </div>
-    <div class="stat-card">
-      <label>Menunggu Konfirmasi</label>
-      <div class="value pending" id="statPending">0</div>
+    <div class="chart-container"><canvas id="salesChart"></canvas></div>
+  </div>
+  <div id="tab-pesanan" class="tab-content">
+    <div class="table-wrapper">
+      <table><thead><tr><th>Waktu</th><th>Pemesan</th><th>Pesanan</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tablePesanan"><tr><td colspan="6" style="text-align:center;">Memuat data...</td></tr></tbody></table>
     </div>
   </div>
-
-  <div class="toolbar">
-    <button class="btn-tool active" onclick="setFilter('semua', this)">Semua</button>
-    <button class="btn-tool" onclick="setFilter('pending', this)">Pending</button>
-    <button class="btn-tool" onclick="setFilter('sukses', this)">Sukses</button>
-    <input type="text" class="search-input" id="searchInput" placeholder="Cari nama / email / pesanan..." oninput="renderOrders()">
-    <button class="btn-tool" style="border-color: var(--success); color: var(--success);" onclick="exportCSV()">Export CSV</button>
-    <button class="btn-tool btn-danger-tool" onclick="hapusSemua()">🗑️ Hapus Semua</button>
-  </div>
-  
-  <div id="orderList" class="order-grid">
-    <div class="empty-state">Memuat data pesanan...</div>
+  <div id="tab-reseller" class="tab-content">
+    <div class="form-card">
+      <h3>Tambah Reseller Baru</h3>
+      <p style="color:#aaa; font-size:13px; margin-bottom:15px;">Masukkan email. Link referral otomatis dibuat.</p>
+      <input type="email" id="newResellerEmail" placeholder="email_reseller@gmail.com">
+      <button onclick="tambahReseller()">Buat Akun Reseller</button>
+    </div>
+    <div class="table-wrapper">
+      <table><thead><tr><th>Email Reseller</th><th>Klik Link</th><th>Closing</th><th>Komisi</th></tr></thead><tbody id="tableReseller"><tr><td colspan="4" style="text-align:center;">Memuat data...</td></tr></tbody></table>
+    </div>
   </div>
 </div>
-
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-  import { getFirestore, collection, onSnapshot, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyAbMn1tNPOnEiuv1UCKx-jLmp3khGjPdBQ",
-    authDomain: "yunda-unchek.firebaseapp.com",
-    projectId: "yunda-unchek",
-    storageBucket: "yunda-unchek.firebasestorage.app",
-    messagingSenderId: "553837941733",
-    appId: "1:553837941733:web:cd2bca8e88cfb42922950c",
-    measurementId: "G-YDTXXJ2LW2"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  let allOrders = [];
-  let currentFilter = 'semua';
-
-  window.salinEmail = function(email) {
-    navigator.clipboard.writeText(email).then(() => alert('Email berhasil disalin!'));
-  }
-
-  window.setFilter = function(status, btn) {
-    currentFilter = status;
-    document.querySelectorAll('.btn-tool').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderOrders();
-  }
-
-  window.exportCSV = function() {
-    if(allOrders.length === 0) return alert("Belum ada data untuk di-export.");
-    let csv = "Waktu,Nama,Email,Pesanan,Promo,Harga,Status\n";
-    allOrders.forEach(item => {
-      const d = item.data;
-      const tgl = d.waktu ? d.waktu.toDate().toLocaleString('id-ID') : '-';
-      csv += `"${tgl}","${d.nama}","${d.email}","${d.pesanan}","${d.promo || '-'}",${d.harga},"${d.status}"\n`;
+  import { getAuth, onAuthStateChanged, signOut, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+  import { getFirestore, collection, onSnapshot, doc, updateDoc, deleteDoc, setDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+  const firebaseConfig = { apiKey: "AIzaSyAbMn1tNPOnEiuv1UCKx-jLmp3khGjPdBQ", authDomain: "yunda-unchek.firebaseapp.com", projectId: "yunda-unchek", storageBucket: "yunda-unchek.firebasestorage.app", messagingSenderId: "553837941733", appId: "1:553837941733:web:cd2bca8e88cfb42922950c" };
+  const app = initializeApp(firebaseConfig); const auth = getAuth(app); const db = getFirestore(app);
+  let salesChartInstance = null;
+  onAuthStateChanged(auth, (user) => { if (user && user.email === 'admin@yunda.com') { document.body.style.display = 'block'; loadData(); } else { window.location.href = 'login.html'; } });
+  window.logout = function() { signOut(auth).then(() => { window.location.href = 'login.html'; }); }
+  window.showTab = function(tabName) { document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active')); document.querySelectorAll('.menu-btn').forEach(el => el.classList.remove('active')); document.getElementById(`tab-${tabName}`).classList.add('active'); event.target.classList.add('active'); }
+  function loadData() {
+    onSnapshot(query(collection(db, "pesanan"), orderBy("waktu", "desc")), (snapshot) => {
+      const tbody = document.getElementById('tablePesanan'); tbody.innerHTML = "";
+      let omzet = 0, sukses = 0, pending = 0; let chartLabels = []; let chartData = {};
+      if(snapshot.empty) { tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">Belum ada pesanan.</td></tr>`; return; }
+      snapshot.forEach(docSnap => {
+        const data = docSnap.data(); const id = docSnap.id;
+        if(data.status === 'sukses') { omzet += data.harga; sukses++; } if(data.status === 'pending') { pending++; }
+        const tgl = data.waktu ? data.waktu.toDate().toLocaleDateString('id-ID') : '-'; chartData[tgl] = (chartData[tgl] || 0) + data.harga;
+        tbody.innerHTML += `<tr><td>${data.waktu ? data.waktu.toDate().toLocaleString('id-ID') : '-'}</td><td><div style="font-weight:bold;">${data.nama}</div><div style="font-size:12px; color:#aaa;">${data.email}</div>${data.ref && data.ref !== 'Langsung' ? `<div style="font-size:10px; color:#ff5e3a;">Ref: ${data.ref}</div>` : ''}</td><td>${data.pesanan}</td><td style="color:#10b981; font-weight:bold;">Rp ${data.harga.toLocaleString('id-ID')}</td><td><span class="badge ${data.status}">${data.status.toUpperCase()}</span></td><td>${data.status === 'pending' ? `<button class="btn-sm btn-success" onclick="verifikasi('${id}')">✓</button>` : ''} <button class="btn-sm btn-danger" onclick="hapus('${id}')">🗑️</button></td></tr>`;
+      });
+      document.getElementById('statOmzet').innerText = "Rp " + omzet.toLocaleString('id-ID'); document.getElementById('statSukses').innerText = sukses; document.getElementById('statPending').innerText = pending;
+      chartLabels = Object.keys(chartData).reverse(); const chartValues = chartLabels.map(l => chartData[l]);
+      if(salesChartInstance) salesChartInstance.destroy(); const ctx = document.getElementById('salesChart').getContext('2d');
+      salesChartInstance = new Chart(ctx, { type: 'line', data: { labels: chartLabels, datasets: [{ label: 'Omzet Harian (Rp)', data: chartValues, borderColor: '#ff5e3a', backgroundColor: 'rgba(255, 94, 58, 0.1)', borderWidth: 2, fill: true, tension: 0.4 }] }, options: { responsive: true, plugins: { legend: { display: false } } } });
     });
-    const blob = new Blob([csv], { type: 'text/csv' });
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `yunda-unchek-omzet-${new Date().toISOString().slice(0,10)}.csv`;
-    a.click();
-  }
-
-  window.selesai = async function(id) {
-    if(confirm("Uang sudah masuk ke rekening? Tandai pesanan ini SUKSES?")) {
-      await updateDoc(doc(db, "pesanan", id), { status: "sukses" });
-    }
-  }
-
-  window.hapusPesanan = async function(id) {
-    if(confirm("Yakin mau hapus riwayat pesanan ini? Data nggak bisa dibalikin.")) {
-      await deleteDoc(doc(db, "pesanan", id));
-    }
-  }
-
-  window.hapusSemua = async function() {
-    if(allOrders.length === 0) return alert("Belum ada data untuk dihapus.");
-    if(confirm("⚠️ PERINGATAN KERAS ⚠️\n\nYakin mau hapus SEMUA riwayat pesanan? Data yang udah dihapus nggak bisa dikembalikan.")) {
-      const text = prompt("Ketik 'HAPUS' (huruf besar) untuk konfirmasi:");
-      if(text === 'HAPUS') {
-        for(const item of allOrders) {
-          await deleteDoc(doc(db, "pesanan", item.id));
-        }
-        alert("Semua riwayat berhasil dihapus.");
-      } else {
-        alert("Konfirmasi gagal. Riwayat tidak dihapus.");
-      }
-    }
-  }
-
-  function updateDashboard() {
-    let omzet = 0, pending = 0;
-    allOrders.forEach(o => {
-      if(o.data.status === 'sukses') omzet += o.data.harga;
-      if(o.data.status === 'pending') pending++;
-    });
-    document.getElementById('statOmzet').innerText = "Rp " + omzet.toLocaleString('id-ID');
-    document.getElementById('statTotal').innerText = allOrders.length;
-    document.getElementById('statPending').innerText = pending;
-  }
-
-  function renderOrders() {
-    const list = document.getElementById('orderList');
-    const keyword = document.getElementById('searchInput').value.toLowerCase();
-
-    const filtered = allOrders.filter(item => {
-      const d = item.data;
-      const matchStatus = currentFilter === 'semua' || d.status === currentFilter;
-      const matchSearch = d.nama.toLowerCase().includes(keyword) || d.email.toLowerCase().includes(keyword) || d.pesanan.toLowerCase().includes(keyword);
-      return matchStatus && matchSearch;
-    });
-
-    if (filtered.length === 0) {
-      list.innerHTML = `<div class="empty-state">Tidak ada pesanan yang cocok.</div>`;
-      return;
-    }
-
-    list.innerHTML = "";
-    filtered.forEach((item) => {
-      const data = item.data;
-      const isSukses = data.status === 'sukses';
-      const tgl = data.waktu ? data.waktu.toDate().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '-';
-      
-      const card = document.createElement('div');
-      card.className = `order-card ${isSukses ? 'sukses' : 'pending'}`;
-      
-      card.innerHTML = `
-        <div class="order-header">
-          <div>
-            <div class="order-time">${tgl}</div>
-            <div class="order-name">${data.nama}</div>
-            <div class="order-contact" onclick="salinEmail('${data.email}')">
-              ✉️ ${data.email} <span style="font-size:10px; color:#888;">(salin)</span>
-            </div>
-          </div>
-          <div class="badge-status ${isSukses ? 'sukses' : 'pending'}">${data.status.toUpperCase()}</div>
-        </div>
-        
-        <div class="order-details">
-          <div class="detail-item">
-            <label>Pesanan</label>
-            <div class="value">${data.pesanan}</div>
-          </div>
-          <div class="detail-item">
-            <label>Total Harga</label>
-            <div class="value price-highlight">Rp ${data.harga.toLocaleString('id-ID')}</div>
-          </div>
-          ${data.promo && data.promo !== '-' ? `
-          <div class="detail-item">
-            <label>Kode Promo</label>
-            <div class="value" style="color:#fbbf24;">${data.promo}</div>
-          </div>
-          ` : ''}
-        </div>
-        
-        <div class="actions">
-          ${!isSukses ? `<button class="btn btn-success" onclick="selesai('${item.id}')">✓ Verifikasi Sukses</button>` : ''}
-          <button class="btn btn-outline" onclick="cetakStrukAdmin('${item.id}')">🖨️ Struk</button>
-          <button class="btn btn-danger" onclick="hapusPesanan('${item.id}')">🗑️ Hapus</button>
-        </div>
-      `;
-      list.appendChild(card);
+    onSnapshot(collection(db, "resellers"), (snapshot) => {
+      const tbody = document.getElementById('tableReseller'); tbody.innerHTML = "";
+      if(snapshot.empty) { tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Belum ada reseller.</td></tr>`; return; }
+      snapshot.forEach(docSnap => { const d = docSnap.data(); tbody.innerHTML += `<tr><td>${d.email}</td><td>${d.klik || 0}</td><td>${d.closing || 0}</td><td style="color:#10b981; font-weight:bold;">Rp ${(d.komisi || 0).toLocaleString('id-ID')}</td></tr>`; });
     });
   }
-
-  window.cetakStrukAdmin = function(id) {
-    const order = allOrders.find(o => o.id === id).data;
-    const printWindow = window.open('', '', 'height=600,width=400');
-    printWindow.document.write('<html><head><title>Struk YUNDA UNCHEK</title>');
-    printWindow.document.write('<style>body{font-family:sans-serif; padding:20px;} h2{text-align:center;} p{margin:5px 0;} .line{border-bottom:1px dashed #000; margin:10px 0;}</style>');
-    printWindow.document.write('</head><body>');
-    printWindow.document.write('<h2>YUNDA UNCHEK</h2>');
-    printWindow.document.write('<div class="line"></div>');
-    printWindow.document.write(`<p><b>Nama:</b> ${order.nama}</p>`);
-    printWindow.document.write(`<p><b>Email:</b> ${order.email}</p>`);
-    printWindow.document.write(`<p><b>Pesanan:</b> ${order.pesanan}</p>`);
-    if(order.promo && order.promo !== '-') printWindow.document.write(`<p><b>Promo:</b> ${order.promo}</p>`);
-    printWindow.document.write('<div class="line"></div>');
-    printWindow.document.write(`<p style="font-size:18px; font-weight:bold;">Total: Rp ${order.harga.toLocaleString('id-ID')}</p>`);
-    printWindow.document.write('<div class="line"></div>');
-    printWindow.document.write('<p style="text-align:center; font-size:12px; margin-top:20px;">Status: ' + order.status.toUpperCase() + '</p>');
-    printWindow.document.write('</body></html>');
-    printWindow.document.close();
-    printWindow.print();
+  window.verifikasi = async function(id) { if(confirm("Verifikasi pembayaran ini?")) { await updateDoc(doc(db, "pesanan", id), { status: "sukses" }); } }
+  window.hapus = async function(id) { if(confirm("Hapus pesanan ini?")) { await deleteDoc(doc(db, "pesanan", id)); } }
+  window.tambahReseller = async function() {
+    const email = document.getElementById('newResellerEmail').value; if(!email) return alert("Email wajib diisi!");
+    try {
+      const userCred = await createUserWithEmailAndPassword(auth, email, "reseller123");
+      await setDoc(doc(db, "resellers", userCred.user.uid), { email: email, klik: 0, closing: 0, komisi: 0, waktuDibuat: new Date() });
+      alert("Reseller berhasil ditambahkan! Password default: reseller123"); document.getElementById('newResellerEmail').value = "";
+    } catch(e) { alert("Gagal: " + e.message); }
   }
-
-  onSnapshot(collection(db, "pesanan"), (snapshot) => {
-    allOrders = [];
-    snapshot.forEach(doc => allOrders.push({ id: doc.id, data: doc.data() }));
-    allOrders.sort((a, b) => b.data.waktu.toMillis() - a.data.waktu.toMillis());
-    
-    updateDashboard();
-    renderOrders();
-  });
 </script>
 </body>
 </html>
