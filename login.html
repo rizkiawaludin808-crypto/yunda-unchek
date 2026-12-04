@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOGIN — YUNDA UNCHEK</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #09090b; --card-bg: rgba(24, 24, 27, 0.7); --border: rgba(255, 255, 255, 0.08); --primary: #ff5e3a; --primary-hover: #ff7a5c; --text-main: #f4f4f5; --danger: #ef4444; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+  body { background-color: var(--bg); background-image: radial-gradient(circle at 50% 0%, rgba(255, 94, 58, 0.15) 0%, transparent 50%); color: var(--text-main); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+  .card { background: var(--card-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border); padding: 40px; border-radius: 24px; width: 100%; max-width: 400px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+  h2 { font-weight: 800; font-size: 24px; text-align: center; margin-bottom: 8px; letter-spacing: -0.5px; }
+  h2 span { color: var(--primary); }
+  p.subtitle { text-align: center; color: #a1a1aa; font-size: 14px; margin-bottom: 30px; }
+  label { font-size: 13px; color: #a1a1aa; margin-bottom: 8px; display: block; font-weight: 500; }
+  input { width: 100%; padding: 14px 16px; margin-bottom: 20px; background: rgba(0,0,0,0.4); color: var(--text-main); border: 1px solid var(--border); border-radius: 12px; font-size: 15px; transition: all 0.2s ease; }
+  input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(255, 94, 58, 0.2); background: rgba(0,0,0,0.6); }
+  button { width: 100%; padding: 16px; background: var(--primary); color: #fff; font-weight: 700; font-size: 16px; border: none; border-radius: 12px; cursor: pointer; transition: all 0.2s ease; display: flex; justify-content: center; align-items: center; gap: 10px; }
+  button:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-1px); box-shadow: 0 10px 20px -10px var(--primary); }
+  button:disabled { opacity: 0.7; cursor: not-allowed; }
+  #error { color: var(--danger); text-align: center; font-size: 13px; margin-bottom: 15px; display: none; font-weight: 500; }
+  .back-link { display: block; text-align: center; margin-top: 20px; color: #a1a1aa; font-size: 13px; text-decoration: none; transition: 0.2s; }
+  .back-link:hover { color: var(--primary); }
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>YUNDA <span>UNCHEK</span></h2>
+  <p class="subtitle">Area Terbatas — Admin & Reseller</p>
+  <p id="error"></p>
+  <label>Email</label>
+  <input type="email" id="email" placeholder="admin@yunda.com">
+  <label>Password</label>
+  <input type="password" id="pass" placeholder="••••••••">
+  <button onclick="login()" id="btnLogin">Masuk ke Dashboard</button>
+  <a href="index.html" class="back-link">← Kembali ke Halaman Utama</a>
+</div>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+  const firebaseConfig = { apiKey: "AIzaSyAbMn1tNPOnEiuv1UCKx-jLmp3khGjPdBQ", authDomain: "yunda-unchek.firebaseapp.com", projectId: "yunda-unchek", storageBucket: "yunda-unchek.firebasestorage.app", messagingSenderId: "553837941733", appId: "1:553837941733:web:cd2bca8e88cfb42922950c" };
+  const app = initializeApp(firebaseConfig); const auth = getAuth(app);
+  window.login = async function() {
+    const btn = document.getElementById('btnLogin'); const email = document.getElementById('email').value; const pass = document.getElementById('pass').value; const errDiv = document.getElementById('error');
+    if(!email || !pass) { errDiv.innerText = "Email dan password wajib diisi!"; errDiv.style.display = 'block'; return; }
+    btn.innerText = "Memproses..."; btn.disabled = true; errDiv.style.display = 'none';
+    try {
+      const userCred = await signInWithEmailAndPassword(auth, email, pass);
+      if(userCred.user.email === 'admin@yunda.com') { window.location.href = 'admin.html'; } else { window.location.href = 'reseller.html'; }
+    } catch(e) { errDiv.innerText = "Login gagal. Cek email/password!"; errDiv.style.display = 'block'; btn.innerText = "Masuk ke Dashboard"; btn.disabled = false; }
+  }
+</script>
+</body>
+</html>
