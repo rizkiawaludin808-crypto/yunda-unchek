@@ -117,7 +117,6 @@
   </div>
 </div>
 
-<!-- Tombol WA Floating -->
 <a href="#" id="btnWA" target="_blank" class="btn-wa-float">💬</a>
 
 <script type="module">
@@ -134,9 +133,12 @@
     measurementId: "G-YDTXXJ2LW2"
   };
 
+  const TG_TOKEN = "9023464673:AAF0YM4AMIQ_8O4BFeeL5Sb2-hFjEqZxl_0";
+  const TG_CHAT_ID = "7953862621"; 
+  const WA_NUMBER = "6283137895684";
+
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
-  const WA_NUMBER = "6283137895684";
   let basePrice = 0;
 
   window.updatePrice = function() {
@@ -158,9 +160,18 @@
 
   document.getElementById('orderItem').addEventListener('change', updatePrice);
   updatePrice();
+  document.getElementById('btnWA').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo Admin YUNDA UNCHEK, saya mau tanya pesanan.")}`;
 
-  // Set default WA link
-  document.getElementById('btnWA').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo Admin YUNDA UNCHEK, saya mau tanya-tanya pesanan.")}`;
+  async function kirimNotifTelegram(nama, pesanan, harga) {
+    const text = `🛎️ *PESANAN BARU MASUK!*\n\n👤 Nama: ${nama}\n🍲 Pesanan: ${pesanan}\n💰 Total: Rp ${harga.toLocaleString('id-ID')}\n\nCek dashboard admin sekarang!`;
+    const url = `https://api.telegram.org/bot${TG_TOKEN}/sendMessage?chat_id=${TG_CHAT_ID}&text=${encodeURIComponent(text)}&parse_mode=Markdown`;
+    
+    try {
+      await fetch(url, { mode: 'no-cors' });
+    } catch(e) {
+      console.error("Gagal kirim Telegram:", e);
+    }
+  }
 
   window.buatPesanan = async function() {
     const btn = document.getElementById('btnPesan');
@@ -184,6 +195,8 @@
         nama, email, pesanan, promo: promo || '-', harga, status: "pending", waktu: new Date()
       });
       
+      await kirimNotifTelegram(nama, pesanan, harga);
+      
       const waText = `Halo Admin YUNDA UNCHEK, PESANAN ${pesanan} MOHON SEGERA DIPROSES. Total: Rp ${harga}`;
       document.getElementById('btnWA').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}`;
       
@@ -194,7 +207,7 @@
       document.getElementById('qrisArea').scrollIntoView({ behavior: 'smooth' });
       
     } catch(e) {
-      alert("Gagal konek ke Firebase: " + e.message);
+      alert("Gagal memproses pesanan: " + e.message);
       btn.innerHTML = `<span>Buat Pesanan & Bayar</span>`;
       btn.disabled = false;
     }
