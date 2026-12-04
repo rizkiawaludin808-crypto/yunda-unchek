@@ -8,7 +8,7 @@
 <style>
   :root {
     --bg: #09090b; --card-bg: rgba(24, 24, 27, 0.8); --border: rgba(255, 255, 255, 0.08);
-    --primary: #ff5e3a; --text-main: #f4f4f5; --text-muted: #a1a1aa; --success: #10b981; --warning: #fbbf24; --wa: #25D366;
+    --primary: #ff5e3a; --text-main: #f4f4f5; --text-muted: #a1a1aa; --success: #10b981; --warning: #fbbf24; --danger: #ef4444;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
   body {
@@ -33,6 +33,9 @@
   .btn-tool:hover:not(.active) { background: rgba(255,255,255,0.05); }
   .search-input { flex-grow: 1; background: var(--card-bg); border: 1px solid var(--border); color: var(--text-main); padding: 8px 16px; border-radius: 8px; font-size: 13px; outline: none; }
   .search-input:focus { border-color: var(--primary); }
+  
+  .btn-danger-tool { background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); color: var(--danger); }
+  .btn-danger-tool:hover { background: rgba(239, 68, 68, 0.2); }
 
   .order-grid { display: grid; gap: 16px; }
   .order-card { background: var(--card-bg); backdrop-filter: blur(12px); border: 1px solid var(--border); padding: 24px; border-radius: 20px; transition: transform 0.2s ease, border-color 0.2s ease; }
@@ -56,6 +59,8 @@
   .btn-success:hover { background: #059669; transform: translateY(-1px); }
   .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
   .btn-outline:hover { background: rgba(255,255,255,0.05); }
+  .btn-danger { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); }
+  .btn-danger:hover { background: rgba(239, 68, 68, 0.2); }
   
   .badge-status { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; display: inline-block; margin-bottom: 12px; }
   .badge-status.pending { background: rgba(251, 191, 36, 0.15); color: var(--warning); }
@@ -90,6 +95,7 @@
     <button class="btn-tool" onclick="setFilter('sukses', this)">Sukses</button>
     <input type="text" class="search-input" id="searchInput" placeholder="Cari nama / email / pesanan..." oninput="renderOrders()">
     <button class="btn-tool" style="border-color: var(--success); color: var(--success);" onclick="exportCSV()">Export CSV</button>
+    <button class="btn-tool btn-danger-tool" onclick="hapusSemua()">🗑️ Hapus Semua</button>
   </div>
   
   <div id="orderList" class="order-grid">
@@ -99,7 +105,7 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-  import { getFirestore, collection, onSnapshot, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+  import { getFirestore, collection, onSnapshot, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyAbMn1tNPOnEiuv1UCKx-jLmp3khGjPdBQ",
@@ -111,14 +117,10 @@
     measurementId: "G-YDTXXJ2LW2"
   };
 
-  const TG_TOKEN = "9023464673:AAF0YM4AMIQ_8O4BFeeL5Sb2-hFjEqZxl_0";
-  const TG_CHAT_ID = "7953862621"; 
-
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
   let allOrders = [];
   let currentFilter = 'semua';
-  let isFirstLoad = true;
 
   window.salinEmail = function(email) {
     navigator.clipboard.writeText(email).then(() => alert('Email berhasil disalin!'));
@@ -153,16 +155,24 @@
     }
   }
 
-  // FUNGSI KIRIM TELEGRAM (PAKAI NO-CORS BIAR NGGAK DIBLOKIR)
-  async function kirimNotifTelegram(nama, pesanan, harga) {
-    const text = `🛎️ *PESANAN BARU MASUK!*\n\n👤 Nama: ${nama}\n🍲 Pesanan: ${pesanan}\n💰 Total: Rp ${harga.toLocaleString('id-ID')}\n\nCek dashboard admin sekarang!`;
-    const url = `https://api.telegram.org/bot${TG_TOKEN}/sendMessage?chat_id=${TG_CHAT_ID}&text=${encodeURIComponent(text)}&parse_mode=Markdown`;
-    
-    try {
-      await fetch(url, { mode: 'no-cors' });
-      console.log("Notif Telegram terkirim (no-cors mode)");
-    } catch(e) {
-      console.error("Gagal kirim Telegram:", e);
+  window.hapusPesanan = async function(id) {
+    if(confirm("Yakin mau hapus riwayat pesanan ini? Data nggak bisa dibalikin.")) {
+      await deleteDoc(doc(db, "pesanan", id));
+    }
+  }
+
+  window.hapusSemua = async function() {
+    if(allOrders.length === 0) return alert("Belum ada data untuk dihapus.");
+    if(confirm("⚠️ PERINGATAN KERAS ⚠️\n\nYakin mau hapus SEMUA riwayat pesanan? Data yang udah dihapus nggak bisa dikembalikan.")) {
+      const text = prompt("Ketik 'HAPUS' (huruf besar) untuk konfirmasi:");
+      if(text === 'HAPUS') {
+        for(const item of allOrders) {
+          await deleteDoc(doc(db, "pesanan", item.id));
+        }
+        alert("Semua riwayat berhasil dihapus.");
+      } else {
+        alert("Konfirmasi gagal. Riwayat tidak dihapus.");
+      }
     }
   }
 
@@ -234,6 +244,7 @@
         <div class="actions">
           ${!isSukses ? `<button class="btn btn-success" onclick="selesai('${item.id}')">✓ Verifikasi Sukses</button>` : ''}
           <button class="btn btn-outline" onclick="cetakStrukAdmin('${item.id}')">🖨️ Struk</button>
+          <button class="btn btn-danger" onclick="hapusPesanan('${item.id}')">🗑️ Hapus</button>
         </div>
       `;
       list.appendChild(card);
@@ -263,20 +274,11 @@
 
   onSnapshot(collection(db, "pesanan"), (snapshot) => {
     allOrders = [];
-    snapshot.docChanges().forEach((change) => {
-      if (change.type === "added" && !isFirstLoad) {
-        const data = change.doc.data();
-        // Kirim notif Telegram kalau ada pesanan baru
-        kirimNotifTelegram(data.nama, data.pesanan, data.harga);
-      }
-    });
-
     snapshot.forEach(doc => allOrders.push({ id: doc.id, data: doc.data() }));
     allOrders.sort((a, b) => b.data.waktu.toMillis() - a.data.waktu.toMillis());
     
     updateDashboard();
     renderOrders();
-    isFirstLoad = false;
   });
 </script>
 </body>
