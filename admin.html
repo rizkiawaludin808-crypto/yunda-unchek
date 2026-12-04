@@ -4,28 +4,92 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ADMIN — YUNDA UNCHEK</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
-  body { background: #121212; color: #fff; padding: 20px; }
-  .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; padding-bottom: 15px; margin-bottom: 20px; }
-  h2 { color: #ff5e3a; font-weight: 700; letter-spacing: 1px; }
-  .order { background: #1e1e1e; border: 1px solid #333; padding: 20px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
-  .order p { margin: 8px 0; font-size: 14px; color: #d1d1d1; }
-  .order b { color: #fff; }
-  .status { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-top: 10px; }
-  .status.pending { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
-  .status.sukses { background: rgba(74, 222, 128, 0.2); color: #4ade80; }
-  button { padding: 10px 16px; margin-top: 15px; background: #4ade80; color: #121212; font-weight: 700; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; }
-  button:hover { background: #3bcc6f; }
-  .kosong { color: #888; text-align: center; margin-top: 50px; font-style: italic; }
+  :root {
+    --bg: #09090b;
+    --card-bg: rgba(24, 24, 27, 0.8);
+    --border: rgba(255, 255, 255, 0.08);
+    --primary: #ff5e3a;
+    --text-main: #f4f4f5;
+    --text-muted: #a1a1aa;
+    --success: #10b981;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+  body {
+    background-color: var(--bg);
+    background-image: radial-gradient(circle at 50% 0%, rgba(255, 94, 58, 0.1) 0%, transparent 40%);
+    color: var(--text-main);
+    padding: 20px;
+    min-height: 100vh;
+  }
+  .container { max-width: 800px; margin: 0 auto; }
+  .header {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 30px;
+  }
+  h1 { font-weight: 800; font-size: 24px; letter-spacing: -0.5px; }
+  h1 span { color: var(--primary); }
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2);
+    padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; color: var(--success);
+  }
+  .status-badge .dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; box-shadow: 0 0 10px var(--success); animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+  .order-grid { display: grid; gap: 16px; }
+  .order-card {
+    background: var(--card-bg); backdrop-filter: blur(12px);
+    border: 1px solid var(--border); padding: 24px; border-radius: 20px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    animation: fadeIn 0.4s ease-out;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .order-card:hover { border-color: rgba(255,255,255,0.15); }
+  .order-card.pending { border-left: 4px solid #fbbf24; }
+  .order-card.sukses { border-left: 4px solid var(--success); }
+  
+  .order-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+  .order-time { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+  .order-name { font-size: 18px; font-weight: 700; }
+  .order-wa { font-size: 14px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+  .order-details { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; background: rgba(0,0,0,0.2); padding: 16px; border-radius: 12px; }
+  .detail-item label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+  .detail-item .value { font-size: 15px; font-weight: 600; }
+  .price-highlight { color: var(--success); font-size: 18px; font-weight: 800; }
+  
+  .actions { display: flex; gap: 10px; justify-content: flex-end; }
+  .btn {
+    padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    border: none; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-success { background: var(--success); color: #000; }
+  .btn-success:hover { background: #059669; transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--text-main); border: 1px solid var(--border); }
+  .btn-outline:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.2); }
+  
+  .badge-status {
+    padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700;
+    display: inline-block; margin-bottom: 12px;
+  }
+  .badge-status.pending { background: rgba(251, 191, 36, 0.15); color: #fbbf24; }
+  .badge-status.sukses { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+  
+  .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+  .empty-state svg { margin-bottom: 16px; opacity: 0.5; }
 </style>
 </head>
 <body>
-<div class="header">
-  <h2>YUNDA UNCHEK — ADMIN</h2>
+<div class="container">
+  <div class="header">
+    <h1>YUNDA <span>UNCHEK</span> — ADMIN</h1>
+    <div class="status-badge"><div class="dot"></div> Live Monitor</div>
+  </div>
+  
+  <div id="orderList" class="order-grid">
+    <div class="empty-state">Memuat data pesanan...</div>
+  </div>
 </div>
-<div id="orderList">Memuat data...</div>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -44,42 +108,64 @@
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
+  window.salinWA = function(wa) {
+    navigator.clipboard.writeText(wa).then(() => alert('Nomor WA berhasil disalin!'));
+  }
+
   onSnapshot(collection(db, "pesanan"), (snapshot) => {
     const list = document.getElementById('orderList');
-    list.innerHTML = "";
     
     if (snapshot.empty) {
-      list.innerHTML = '<p class="kosong">Belum ada pesanan masuk.</p>';
+      list.innerHTML = `<div class="empty-state">Belum ada pesanan masuk.</div>`;
       return;
     }
 
-    // Urutkan dari yang terbaru
     const dataArr = [];
     snapshot.forEach(doc => dataArr.push({ id: doc.id, data: doc.data() }));
     dataArr.sort((a, b) => b.data.waktu.toMillis() - a.data.waktu.toMillis());
 
+    list.innerHTML = "";
     dataArr.forEach((item) => {
       const data = item.data;
-      const div = document.createElement('div');
-      div.className = 'order';
-      
-      const tgl = data.waktu ? data.waktu.toDate().toLocaleString('id-ID') : '-';
       const isSukses = data.status === 'sukses';
+      const tgl = data.waktu ? data.waktu.toDate().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '-';
       
-      div.innerHTML = `
-        <p style="color:#888; font-size:12px; margin-bottom:10px;">${tgl}</p>
-        <p>Nama: <b>${data.nama}</b> (${data.wa})</p>
-        <p>Pesanan: <b>${data.pesanan}</b></p>
-        <p>Harga: <b>Rp ${data.harga.toLocaleString('id-ID')}</b></p>
-        <p class="status ${isSukses ? 'sukses' : 'pending'}">${data.status.toUpperCase()}</p>
-        ${!isSukses ? `<button onclick="selesai('${item.id}')">Tandai Sukses</button>` : ''}
+      const card = document.createElement('div');
+      card.className = `order-card ${isSukses ? 'sukses' : 'pending'}`;
+      
+      card.innerHTML = `
+        <div class="order-header">
+          <div>
+            <div class="order-time">${tgl}</div>
+            <div class="order-name">${data.nama}</div>
+            <div class="order-wa" style="cursor:pointer;" onclick="salinWA('${data.wa}')">
+              📞 ${data.wa} <span style="font-size:10px; color:#888;">(salin)</span>
+            </div>
+          </div>
+          <div class="badge-status ${isSukses ? 'sukses' : 'pending'}">${data.status.toUpperCase()}</div>
+        </div>
+        
+        <div class="order-details">
+          <div class="detail-item">
+            <label>Pesanan</label>
+            <div class="value">${data.pesanan}</div>
+          </div>
+          <div class="detail-item">
+            <label>Total Harga</label>
+            <div class="value price-highlight">Rp ${data.harga.toLocaleString('id-ID')}</div>
+          </div>
+        </div>
+        
+        <div class="actions">
+          ${!isSukses ? `<button class="btn btn-success" onclick="selesai('${item.id}')">✓ Verifikasi Sukses</button>` : ''}
+        </div>
       `;
-      list.appendChild(div);
+      list.appendChild(card);
     });
   });
 
   window.selesai = async function(id) {
-    if(confirm("Uang sudah masuk? Tandai pesanan ini SUKSES?")) {
+    if(confirm("Uang sudah masuk ke rekening? Tandai pesanan ini SUKSES?")) {
       await updateDoc(doc(db, "pesanan", id), { status: "sukses" });
     }
   }
