@@ -7,83 +7,89 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #09090b;
-    --card-bg: rgba(24, 24, 27, 0.8);
-    --border: rgba(255, 255, 255, 0.08);
-    --primary: #ff5e3a;
-    --text-main: #f4f4f5;
-    --text-muted: #a1a1aa;
-    --success: #10b981;
+    --bg: #09090b; --card-bg: rgba(24, 24, 27, 0.8); --border: rgba(255, 255, 255, 0.08);
+    --primary: #ff5e3a; --text-main: #f4f4f5; --text-muted: #a1a1aa; --success: #10b981; --warning: #fbbf24; --wa: #25D366;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
   body {
-    background-color: var(--bg);
-    background-image: radial-gradient(circle at 50% 0%, rgba(255, 94, 58, 0.1) 0%, transparent 40%);
-    color: var(--text-main);
-    padding: 20px;
-    min-height: 100vh;
+    background-color: var(--bg); background-image: radial-gradient(circle at 50% 0%, rgba(255, 94, 58, 0.1) 0%, transparent 40%);
+    color: var(--text-main); padding: 20px; min-height: 100vh;
   }
-  .container { max-width: 800px; margin: 0 auto; }
-  .header {
-    display: flex; justify-content: space-between; align-items: center;
-    border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 30px;
-  }
+  .container { max-width: 900px; margin: 0 auto; }
+  .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 20px; }
   h1 { font-weight: 800; font-size: 24px; letter-spacing: -0.5px; }
   h1 span { color: var(--primary); }
-  .status-badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2);
-    padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; color: var(--success);
-  }
-  .status-badge .dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; box-shadow: 0 0 10px var(--success); animation: pulse 2s infinite; }
-  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+  
+  .dashboard-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .stat-card { background: var(--card-bg); border: 1px solid var(--border); padding: 20px; border-radius: 16px; }
+  .stat-card label { font-size: 13px; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 8px; }
+  .stat-card .value { font-size: 24px; font-weight: 800; color: var(--success); }
+  .stat-card .value.pending { color: var(--warning); }
+  .stat-card .value.total { color: var(--text-main); }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+  .btn-tool { background: var(--card-bg); border: 1px solid var(--border); color: var(--text-main); padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .btn-tool.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-tool:hover:not(.active) { background: rgba(255,255,255,0.05); }
+  .search-input { flex-grow: 1; background: var(--card-bg); border: 1px solid var(--border); color: var(--text-main); padding: 8px 16px; border-radius: 8px; font-size: 13px; outline: none; }
+  .search-input:focus { border-color: var(--primary); }
+
   .order-grid { display: grid; gap: 16px; }
-  .order-card {
-    background: var(--card-bg); backdrop-filter: blur(12px);
-    border: 1px solid var(--border); padding: 24px; border-radius: 20px;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-    animation: fadeIn 0.4s ease-out;
-  }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .order-card { background: var(--card-bg); backdrop-filter: blur(12px); border: 1px solid var(--border); padding: 24px; border-radius: 20px; transition: transform 0.2s ease, border-color 0.2s ease; }
   .order-card:hover { border-color: rgba(255,255,255,0.15); }
-  .order-card.pending { border-left: 4px solid #fbbf24; }
+  .order-card.pending { border-left: 4px solid var(--warning); }
   .order-card.sukses { border-left: 4px solid var(--success); }
   
   .order-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
   .order-time { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
   .order-name { font-size: 18px; font-weight: 700; }
-  .order-wa { font-size: 14px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+  .order-contact { font-size: 14px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; margin-top: 4px; cursor: pointer; }
+  .order-contact:hover { color: var(--primary); }
   .order-details { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; background: rgba(0,0,0,0.2); padding: 16px; border-radius: 12px; }
   .detail-item label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
   .detail-item .value { font-size: 15px; font-weight: 600; }
   .price-highlight { color: var(--success); font-size: 18px; font-weight: 800; }
   
-  .actions { display: flex; gap: 10px; justify-content: flex-end; }
-  .btn {
-    padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
-    border: none; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px;
-  }
+  .actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+  .btn { padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; border: none; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
   .btn-success { background: var(--success); color: #000; }
   .btn-success:hover { background: #059669; transform: translateY(-1px); }
-  .btn-outline { background: transparent; color: var(--text-main); border: 1px solid var(--border); }
-  .btn-outline:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.2); }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
+  .btn-outline:hover { background: rgba(255,255,255,0.05); }
   
-  .badge-status {
-    padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700;
-    display: inline-block; margin-bottom: 12px;
-  }
-  .badge-status.pending { background: rgba(251, 191, 36, 0.15); color: #fbbf24; }
+  .badge-status { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; display: inline-block; margin-bottom: 12px; }
+  .badge-status.pending { background: rgba(251, 191, 36, 0.15); color: var(--warning); }
   .badge-status.sukses { background: rgba(16, 185, 129, 0.15); color: var(--success); }
-  
   .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
-  .empty-state svg { margin-bottom: 16px; opacity: 0.5; }
 </style>
 </head>
 <body>
 <div class="container">
   <div class="header">
     <h1>YUNDA <span>UNCHEK</span> — ADMIN</h1>
-    <div class="status-badge"><div class="dot"></div> Live Monitor</div>
+  </div>
+
+  <div class="dashboard-stats">
+    <div class="stat-card">
+      <label>Total Omzet (Sukses)</label>
+      <div class="value" id="statOmzet">Rp 0</div>
+    </div>
+    <div class="stat-card">
+      <label>Total Pesanan</label>
+      <div class="value total" id="statTotal">0</div>
+    </div>
+    <div class="stat-card">
+      <label>Menunggu Konfirmasi</label>
+      <div class="value pending" id="statPending">0</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn-tool active" onclick="setFilter('semua', this)">Semua</button>
+    <button class="btn-tool" onclick="setFilter('pending', this)">Pending</button>
+    <button class="btn-tool" onclick="setFilter('sukses', this)">Sukses</button>
+    <input type="text" class="search-input" id="searchInput" placeholder="Cari nama / email / pesanan..." oninput="renderOrders()">
+    <button class="btn-tool" style="border-color: var(--success); color: var(--success);" onclick="exportCSV()">Export CSV</button>
   </div>
   
   <div id="orderList" class="order-grid">
@@ -105,27 +111,94 @@
     measurementId: "G-YDTXXJ2LW2"
   };
 
+  // KONFIGURASI TELEGRAM REDZ
+  const TG_TOKEN = "9023464673:AAF0YM4AMIQ_8O4BFeeL5Sb2-hFjEqZxl_0";
+  const TG_CHAT_ID = "7953862621"; 
+
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
+  let allOrders = [];
+  let currentFilter = 'semua';
+  let isFirstLoad = true;
 
-  window.salinWA = function(wa) {
-    navigator.clipboard.writeText(wa).then(() => alert('Nomor WA berhasil disalin!'));
+  window.salinEmail = function(email) {
+    navigator.clipboard.writeText(email).then(() => alert('Email berhasil disalin!'));
   }
 
-  onSnapshot(collection(db, "pesanan"), (snapshot) => {
-    const list = document.getElementById('orderList');
+  window.setFilter = function(status, btn) {
+    currentFilter = status;
+    document.querySelectorAll('.btn-tool').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderOrders();
+  }
+
+  window.exportCSV = function() {
+    if(allOrders.length === 0) return alert("Belum ada data untuk di-export.");
+    let csv = "Waktu,Nama,Email,Pesanan,Promo,Harga,Status\n";
+    allOrders.forEach(item => {
+      const d = item.data;
+      const tgl = d.waktu ? d.waktu.toDate().toLocaleString('id-ID') : '-';
+      csv += `"${tgl}","${d.nama}","${d.email}","${d.pesanan}","${d.promo || '-'}",${d.harga},"${d.status}"\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `yunda-unchek-omzet-${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+  }
+
+  window.selesai = async function(id) {
+    if(confirm("Uang sudah masuk ke rekening? Tandai pesanan ini SUKSES?")) {
+      await updateDoc(doc(db, "pesanan", id), { status: "sukses" });
+    }
+  }
+
+  // FUNGSI KIRIM TELEGRAM
+  async function kirimNotifTelegram(nama, pesanan, harga) {
+    const text = `🛎️ *PESANAN BARU MASUK!*\n\n👤 Nama: ${nama}\n🍲 Pesanan: ${pesanan}\n💰 Total: Rp ${harga.toLocaleString('id-ID')}\n\nCek dashboard admin sekarang!`;
+    const url = `https://api.telegram.org/bot${TG_TOKEN}/sendMessage`;
     
-    if (snapshot.empty) {
-      list.innerHTML = `<div class="empty-state">Belum ada pesanan masuk.</div>`;
+    try {
+      await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: TG_CHAT_ID, text: text, parse_mode: 'Markdown' })
+      });
+    } catch(e) {
+      console.error("Gagal kirim Telegram:", e);
+    }
+  }
+
+  function updateDashboard() {
+    let omzet = 0, pending = 0;
+    allOrders.forEach(o => {
+      if(o.data.status === 'sukses') omzet += o.data.harga;
+      if(o.data.status === 'pending') pending++;
+    });
+    document.getElementById('statOmzet').innerText = "Rp " + omzet.toLocaleString('id-ID');
+    document.getElementById('statTotal').innerText = allOrders.length;
+    document.getElementById('statPending').innerText = pending;
+  }
+
+  function renderOrders() {
+    const list = document.getElementById('orderList');
+    const keyword = document.getElementById('searchInput').value.toLowerCase();
+
+    const filtered = allOrders.filter(item => {
+      const d = item.data;
+      const matchStatus = currentFilter === 'semua' || d.status === currentFilter;
+      const matchSearch = d.nama.toLowerCase().includes(keyword) || d.email.toLowerCase().includes(keyword) || d.pesanan.toLowerCase().includes(keyword);
+      return matchStatus && matchSearch;
+    });
+
+    if (filtered.length === 0) {
+      list.innerHTML = `<div class="empty-state">Tidak ada pesanan yang cocok.</div>`;
       return;
     }
 
-    const dataArr = [];
-    snapshot.forEach(doc => dataArr.push({ id: doc.id, data: doc.data() }));
-    dataArr.sort((a, b) => b.data.waktu.toMillis() - a.data.waktu.toMillis());
-
     list.innerHTML = "";
-    dataArr.forEach((item) => {
+    filtered.forEach((item) => {
       const data = item.data;
       const isSukses = data.status === 'sukses';
       const tgl = data.waktu ? data.waktu.toDate().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '-';
@@ -138,8 +211,8 @@
           <div>
             <div class="order-time">${tgl}</div>
             <div class="order-name">${data.nama}</div>
-            <div class="order-wa" style="cursor:pointer;" onclick="salinWA('${data.wa}')">
-              📞 ${data.wa} <span style="font-size:10px; color:#888;">(salin)</span>
+            <div class="order-contact" onclick="salinEmail('${data.email}')">
+              ✉️ ${data.email} <span style="font-size:10px; color:#888;">(salin)</span>
             </div>
           </div>
           <div class="badge-status ${isSukses ? 'sukses' : 'pending'}">${data.status.toUpperCase()}</div>
@@ -154,21 +227,61 @@
             <label>Total Harga</label>
             <div class="value price-highlight">Rp ${data.harga.toLocaleString('id-ID')}</div>
           </div>
+          ${data.promo && data.promo !== '-' ? `
+          <div class="detail-item">
+            <label>Kode Promo</label>
+            <div class="value" style="color:#fbbf24;">${data.promo}</div>
+          </div>
+          ` : ''}
         </div>
         
         <div class="actions">
           ${!isSukses ? `<button class="btn btn-success" onclick="selesai('${item.id}')">✓ Verifikasi Sukses</button>` : ''}
+          <button class="btn btn-outline" onclick="cetakStrukAdmin('${item.id}')">🖨️ Struk</button>
         </div>
       `;
       list.appendChild(card);
     });
-  });
-
-  window.selesai = async function(id) {
-    if(confirm("Uang sudah masuk ke rekening? Tandai pesanan ini SUKSES?")) {
-      await updateDoc(doc(db, "pesanan", id), { status: "sukses" });
-    }
   }
+
+  window.cetakStrukAdmin = function(id) {
+    const order = allOrders.find(o => o.id === id).data;
+    const printWindow = window.open('', '', 'height=600,width=400');
+    printWindow.document.write('<html><head><title>Struk YUNDA UNCHEK</title>');
+    printWindow.document.write('<style>body{font-family:sans-serif; padding:20px;} h2{text-align:center;} p{margin:5px 0;} .line{border-bottom:1px dashed #000; margin:10px 0;}</style>');
+    printWindow.document.write('</head><body>');
+    printWindow.document.write('<h2>YUNDA UNCHEK</h2>');
+    printWindow.document.write('<div class="line"></div>');
+    printWindow.document.write(`<p><b>Nama:</b> ${order.nama}</p>`);
+    printWindow.document.write(`<p><b>Email:</b> ${order.email}</p>`);
+    printWindow.document.write(`<p><b>Pesanan:</b> ${order.pesanan}</p>`);
+    if(order.promo && order.promo !== '-') printWindow.document.write(`<p><b>Promo:</b> ${order.promo}</p>`);
+    printWindow.document.write('<div class="line"></div>');
+    printWindow.document.write(`<p style="font-size:18px; font-weight:bold;">Total: Rp ${order.harga.toLocaleString('id-ID')}</p>`);
+    printWindow.document.write('<div class="line"></div>');
+    printWindow.document.write('<p style="text-align:center; font-size:12px; margin-top:20px;">Status: ' + order.status.toUpperCase() + '</p>');
+    printWindow.document.write('</body></html>');
+    printWindow.document.close();
+    printWindow.print();
+  }
+
+  onSnapshot(collection(db, "pesanan"), (snapshot) => {
+    allOrders = [];
+    snapshot.docChanges().forEach((change) => {
+      if (change.type === "added" && !isFirstLoad) {
+        const data = change.doc.data();
+        // Kirim notif Telegram kalau ada pesanan baru
+        kirimNotifTelegram(data.nama, data.pesanan, data.harga);
+      }
+    });
+
+    snapshot.forEach(doc => allOrders.push({ id: doc.id, data: doc.data() }));
+    allOrders.sort((a, b) => b.data.waktu.toMillis() - a.data.waktu.toMillis());
+    
+    updateDashboard();
+    renderOrders();
+    isFirstLoad = false;
+  });
 </script>
 </body>
 </html>
