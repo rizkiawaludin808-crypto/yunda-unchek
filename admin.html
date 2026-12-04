@@ -111,7 +111,6 @@
     measurementId: "G-YDTXXJ2LW2"
   };
 
-  // KONFIGURASI TELEGRAM REDZ
   const TG_TOKEN = "9023464673:AAF0YM4AMIQ_8O4BFeeL5Sb2-hFjEqZxl_0";
   const TG_CHAT_ID = "7953862621"; 
 
@@ -154,17 +153,14 @@
     }
   }
 
-  // FUNGSI KIRIM TELEGRAM
+  // FUNGSI KIRIM TELEGRAM (PAKAI NO-CORS BIAR NGGAK DIBLOKIR)
   async function kirimNotifTelegram(nama, pesanan, harga) {
     const text = `🛎️ *PESANAN BARU MASUK!*\n\n👤 Nama: ${nama}\n🍲 Pesanan: ${pesanan}\n💰 Total: Rp ${harga.toLocaleString('id-ID')}\n\nCek dashboard admin sekarang!`;
-    const url = `https://api.telegram.org/bot${TG_TOKEN}/sendMessage`;
+    const url = `https://api.telegram.org/bot${TG_TOKEN}/sendMessage?chat_id=${TG_CHAT_ID}&text=${encodeURIComponent(text)}&parse_mode=Markdown`;
     
     try {
-      await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: TG_CHAT_ID, text: text, parse_mode: 'Markdown' })
-      });
+      await fetch(url, { mode: 'no-cors' });
+      console.log("Notif Telegram terkirim (no-cors mode)");
     } catch(e) {
       console.error("Gagal kirim Telegram:", e);
     }
