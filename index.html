@@ -114,10 +114,6 @@
       <img id="qrisImage" src="qris.jpg" alt="QRIS YUNDA UNCHEK">
     </div>
     <p class="note" style="color:#fbbf24;">*Wajib ketik nominal sesuai tagihan agar pesanan otomatis terdeteksi.</p>
-    
-    <button onclick="cetakStruk()" class="btn btn-email" style="background:#333; border:1px solid #444; margin-top:10px;">
-      🖨️ Cetak Struk Digital
-    </button>
   </div>
 </div>
 
@@ -140,7 +136,6 @@
 
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
-  let lastOrderData = null;
   const WA_NUMBER = "6283137895684";
   let basePrice = 0;
 
@@ -150,7 +145,6 @@
     let hargaSatuan = 25000;
     if (item === 'Uncek Jumbo') hargaSatuan = 40000;
     if (item === 'Uncek Mix') hargaSatuan = 30000;
-    
     basePrice = hargaSatuan * qty;
     applyPromo();
   }
@@ -158,16 +152,15 @@
   window.applyPromo = function() {
     const promo = document.getElementById('promoCode').value.toUpperCase();
     let finalPrice = basePrice;
-    
-    if (promo === 'YUNDA10') {
-      finalPrice = basePrice * 0.9; // Diskon 10%
-    }
-    
+    if (promo === 'YUNDA10') finalPrice = basePrice * 0.9;
     document.getElementById('orderPrice').value = finalPrice;
   }
 
   document.getElementById('orderItem').addEventListener('change', updatePrice);
   updatePrice();
+
+  // Set default WA link
+  document.getElementById('btnWA').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo Admin YUNDA UNCHEK, saya mau tanya-tanya pesanan.")}`;
 
   window.buatPesanan = async function() {
     const btn = document.getElementById('btnPesan');
@@ -191,8 +184,7 @@
         nama, email, pesanan, promo: promo || '-', harga, status: "pending", waktu: new Date()
       });
       
-      lastOrderData = { nama, email, pesanan, harga };
-      const waText = `Halo Admin YUNDA UNCHEK, PESANAN ${pesanan} MOHON SEGERA DIPROSES.`;
+      const waText = `Halo Admin YUNDA UNCHEK, PESANAN ${pesanan} MOHON SEGERA DIPROSES. Total: Rp ${harga}`;
       document.getElementById('btnWA').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}`;
       
       document.getElementById('konfirmasiNama').innerText = nama;
@@ -211,26 +203,6 @@
   window.copyTotal = function() {
     const text = document.getElementById('displayTotal').innerText;
     navigator.clipboard.writeText(text).then(() => alert('Nominal berhasil disalin!'));
-  }
-
-  window.cetakStruk = function() {
-    const printWindow = window.open('', '', 'height=600,width=400');
-    printWindow.document.write('<html><head><title>Struk YUNDA UNCHEK</title>');
-    printWindow.document.write('<style>body{font-family:sans-serif; padding:20px;} h2{text-align:center;} p{margin:5px 0;} .line{border-bottom:1px dashed #000; margin:10px 0;}</style>');
-    printWindow.document.write('</head><body>');
-    printWindow.document.write('<h2>YUNDA UNCHEK</h2>');
-    printWindow.document.write('<p style="text-align:center; font-size:12px;">Terima kasih atas pesanan Anda</p>');
-    printWindow.document.write('<div class="line"></div>');
-    printWindow.document.write(`<p><b>Nama:</b> ${lastOrderData.nama}</p>`);
-    printWindow.document.write(`<p><b>Email:</b> ${lastOrderData.email}</p>`);
-    printWindow.document.write(`<p><b>Pesanan:</b> ${lastOrderData.pesanan}</p>`);
-    printWindow.document.write('<div class="line"></div>');
-    printWindow.document.write(`<p style="font-size:18px; font-weight:bold;">Total: Rp ${lastOrderData.harga.toLocaleString('id-ID')}</p>`);
-    printWindow.document.write('<div class="line"></div>');
-    printWindow.document.write('<p style="text-align:center; font-size:12px; margin-top:20px;">Pesanan diproses setelah pembayaran diverifikasi.</p>');
-    printWindow.document.write('</body></html>');
-    printWindow.document.close();
-    printWindow.print();
   }
 </script>
 </body>
