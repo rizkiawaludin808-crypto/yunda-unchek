@@ -8,154 +8,53 @@
 <style>
   :root {
     --bg: #0a0a0c;
-    --card-bg: rgba(20, 20, 25, 0.6);
-    --border: rgba(255, 255, 255, 0.08);
-    --primary: #e5b87f; /* Gold accent */
-    --primary-hover: #d4a373;
-    --text-main: #ffffff;
-    --text-muted: #8b8b93;
-    --success: #10b981;
-    --danger: #ef4444;
+    --card-bg: rgba(20, 20, 25, 0.25); /* LEBIH TRANSPARAN */
+    --border: rgba(255, 255, 255, 0.1);
+    --primary: #e5b87f; --primary-hover: #d4a373;
+    --text-main: #ffffff; --text-muted: #a1a1aa;
+    --success: #10b981; --danger: #ef4444;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-  
   body {
-    background-color: var(--bg);
-    color: var(--text-main);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 24px;
-    position: relative;
-    overflow: hidden;
+    background-color: var(--bg); color: var(--text-main); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 16px; position: relative; overflow: hidden;
   }
+  body::before { content: ''; position: absolute; inset: 0; background-image: url('background.jpg'); background-size: cover; background-position: center; opacity: 0.6; z-index: -2; }
+  body::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,10,12,0.5), rgba(10,10,12,0.9)); z-index: -1; }
 
-  /* Background Image & Overlay */
-  body::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: url('background.jpg');
-    background-size: cover;
-    background-position: center;
-    opacity: 0.4;
-    z-index: -2;
-  }
-  body::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, rgba(10,10,12,0.7), rgba(10,10,12,0.95));
-    z-index: -1;
-  }
-
-  /* Main Card */
+  /* CARD LEBIH KECIL & TRANSPARAN */
   .card {
-    background: var(--card-bg);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    padding: 40px 32px;
-    width: 100%;
-    max-width: 420px;
-    box-shadow: 0 24px 48px rgba(0,0,0,0.4);
-    z-index: 1;
+    background: var(--card-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border); border-radius: 20px; padding: 24px 20px; width: 100%; max-width: 360px; 
+    box-shadow: 0 16px 32px rgba(0,0,0,0.4); z-index: 1;
   }
-
-  /* Header */
-  .header { text-align: center; margin-bottom: 32px; }
-  h1 { font-size: 24px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .header { text-align: center; margin-bottom: 20px; }
+  h1 { font-size: 20px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px; }
   h1 span { color: var(--primary); }
-  .subtitle { font-size: 13px; color: var(--text-muted); letter-spacing: 0.5px; }
+  .subtitle { font-size: 11px; color: var(--text-muted); letter-spacing: 0.5px; }
 
-  /* Form Layout */
-  .form-group { margin-bottom: 20px; }
-  label { display: block; font-size: 12px; font-weight: 500; color: var(--text-muted); margin-bottom: 8px; letter-spacing: 0.5px; }
-  input, select {
-    width: 100%;
-    background: rgba(0,0,0,0.3);
-    border: 1px solid var(--border);
-    color: var(--text-main);
-    padding: 14px 16px;
-    border-radius: 12px;
-    font-size: 14px;
-    transition: all 0.3s ease;
-  }
-  input:focus, select:focus {
-    outline: none;
-    border-color: var(--primary);
-    background: rgba(0,0,0,0.5);
-    box-shadow: 0 0 0 3px rgba(229, 184, 127, 0.1);
-  }
-  input[readonly] { color: var(--primary); font-weight: 700; font-size: 16px; }
-
-  /* Buttons */
-  .btn-primary {
-    width: 100%;
-    background: var(--primary);
-    color: #000;
-    font-weight: 700;
-    font-size: 15px;
-    padding: 16px;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    margin-top: 10px;
-  }
-  .btn-primary:hover:not(:disabled) {
-    background: var(--primary-hover);
-    transform: translateY(-2px);
-  }
-  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
-
-  /* Secondary Actions */
-  .actions-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 24px;
-  }
-  .btn-secondary {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid var(--border);
-    color: var(--text-main);
-    padding: 12px;
-    border-radius: 12px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-  .btn-secondary:hover { background: rgba(255,255,255,0.08); }
-
-  /* Status Bar */
-  .status-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(229, 184, 127, 0.1);
-    border: 1px solid rgba(229, 184, 127, 0.2);
-    padding: 12px 16px;
-    border-radius: 12px;
-    margin-bottom: 24px;
-    font-size: 12px;
-  }
-  .status-bar .dot { width: 6px; height: 6px; background: var(--success); border-radius: 50%; display: inline-block; margin-right: 6px; animation: pulse 2s infinite; }
+  .status-bar { display: flex; justify-content: space-between; align-items: center; background: rgba(229, 184, 127, 0.1); border: 1px solid rgba(229, 184, 127, 0.2); padding: 8px 12px; border-radius: 8px; margin-bottom: 16px; font-size: 10px; }
+  .status-bar .dot { width: 6px; height: 6px; background: var(--success); border-radius: 50%; display: inline-block; margin-right: 4px; }
   .status-bar .tier { color: var(--primary); font-weight: 700; text-transform: uppercase; }
 
-  /* QRIS Area */
-  #qrisArea { display: none; text-align: center; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
-  .total-box { background: rgba(0,0,0,0.4); border: 1px dashed var(--primary); padding: 16px; border-radius: 12px; margin-bottom: 20px; cursor: pointer; }
-  .total-val { font-size: 24px; font-weight: 700; color: var(--primary); }
-  .qr-image { width: 100%; max-width: 200px; border-radius: 12px; margin: 16px 0; background: #fff; padding: 8px; }
+  .form-group { margin-bottom: 14px; }
+  label { display: block; font-size: 11px; font-weight: 500; color: var(--text-muted); margin-bottom: 6px; }
+  input, select { width: 100%; background: rgba(0,0,0,0.5); border: 1px solid var(--border); color: var(--text-main); padding: 10px 12px; border-radius: 10px; font-size: 13px; }
+  input:focus, select:focus { outline: none; border-color: var(--primary); background: rgba(0,0,0,0.7); }
+  input[readonly] { color: var(--primary); font-weight: 700; font-size: 15px; border-color: rgba(229, 184, 127, 0.3); }
 
-  /* Floating WA */
-  .wa-float { position: fixed; bottom: 24px; right: 24px; width: 56px; height: 56px; background: #25D366; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; font-size: 28px; text-decoration: none; box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3); z-index: 99; }
+  .btn-primary { width: 100%; background: var(--primary); color: #000; font-weight: 700; font-size: 14px; padding: 12px; border: none; border-radius: 10px; cursor: pointer; transition: 0.2s; margin-top: 8px; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
-  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+  .actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+  .btn-secondary { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text-main); padding: 8px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
+  .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+  #qrisArea { display: none; text-align: center; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .total-box { background: rgba(0,0,0,0.5); border: 1px dashed var(--primary); padding: 12px; border-radius: 10px; margin-bottom: 16px; cursor: pointer; }
+  .total-val { font-size: 20px; font-weight: 700; color: var(--primary); }
+  .qr-image { width: 100%; max-width: 150px; border-radius: 8px; margin: 10px 0; background: #fff; padding: 6px; }
+  .wa-float { position: fixed; bottom: 16px; right: 16px; width: 48px; height: 48px; background: #25D366; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; font-size: 24px; text-decoration: none; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4); z-index: 99; }
 </style>
 </head>
 <body>
@@ -169,14 +68,14 @@
   </div>
 
   <div class="status-bar">
-    <div><span class="dot"></span> Admin Online</div>
-    <div class="tier" id="userTier">BRONZE MEMBER</div>
+    <div><span class="dot"></span> Online</div>
+    <div class="tier" id="userTier">BRONZE</div>
   </div>
 
   <div id="formArea">
     <div class="form-group">
       <label>Nama Lengkap</label>
-      <input type="text" id="buyerName" placeholder="Masukkan nama" required>
+      <input type="text" id="buyerName" placeholder="Nama" required>
     </div>
     <div class="form-group">
       <label>Alamat Email</label>
@@ -196,7 +95,7 @@
     </div>
     <div class="form-group">
       <label>Kode Promo (Opsional)</label>
-      <input type="text" id="promoCode" placeholder="Masukkan kode" oninput="applyPromo()" style="text-transform: uppercase;">
+      <input type="text" id="promoCode" placeholder="Kode" oninput="applyPromo()" style="text-transform: uppercase;">
     </div>
     <div class="form-group">
       <label>Total Pembayaran</label>
@@ -204,31 +103,21 @@
     </div>
 
     <div class="actions-grid">
-      <button class="btn-secondary" onclick="openSpin()">🎲 Spin Diskon</button>
-      <button class="btn-secondary" onclick="openTrack()">🔍 Lacak Pesanan</button>
+      <button class="btn-secondary" onclick="openSpin()">🎲 Spin</button>
+      <button class="btn-secondary" onclick="simpanWishlist()">💖 Wishlist</button>
     </div>
 
     <button class="btn-primary" onclick="buatPesanan()" id="btnPesan">Konfirmasi Pesanan</button>
   </div>
 
   <div id="qrisArea">
-    <h3 style="color:var(--success); margin-bottom: 8px; font-size: 16px;">Pesanan Diterima</h3>
-    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">Selesaikan pembayaran untuk memproses pesanan.</p>
+    <h3 style="color:var(--success); margin-bottom: 4px; font-size: 14px;">Pesanan Diterima</h3>
+    <p style="font-size: 10px; color: var(--text-muted); margin-bottom: 12px;">Selesaikan pembayaran.</p>
     <div class="total-box" onclick="copyTotal()">
-      <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">Total Tagihan (Klik Salin)</div>
+      <div style="font-size: 10px; color: var(--text-muted); margin-bottom: 2px;">Total Tagihan</div>
       <div class="total-val" id="displayTotal">Rp 0</div>
     </div>
     <img id="qrisImage" class="qr-image" src="qris.jpg" alt="QRIS">
-  </div>
-</div>
-
-<!-- Modals -->
-<div id="spinModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:100; justify-content:center; align-items:center; backdrop-filter:blur(8px);">
-  <div style="background:#141419; padding:32px; border-radius:24px; text-align:center; max-width:300px; border:1px solid var(--border);">
-    <h3 style="color:var(--primary); margin-bottom:16px;">Spin & Menangkan</h3>
-    <div id="spinResult" style="font-size:32px; margin:24px 0; color:var(--success); font-weight:700;">?</div>
-    <button class="btn-primary" onclick="spinDiskon()" id="btnSpin" style="margin-bottom:12px;">Putar</button>
-    <button class="btn-secondary" onclick="document.getElementById('spinModal').style.display='none'" style="width:100%;">Tutup</button>
   </div>
 </div>
 
@@ -245,42 +134,32 @@
   let basePrice = 0; let activePromos = {}; let isOffline = false;
   let currentTier = "bronze"; let tierDiscount = 0; let currentPoints = 0;
 
-  // Cek Config
   async function checkSystemStatus() {
     const snap = await getDoc(doc(db, "config", "system"));
     if(snap.exists() && snap.data().status === 'offline') {
-      isOffline = true;
-      document.getElementById('btnPesan').innerText = "SISTEM TUTUP";
-      document.getElementById('btnPesan').disabled = true;
+      isOffline = true; document.getElementById('btnPesan').innerText = "TUTUP"; document.getElementById('btnPesan').disabled = true;
     }
   }
   checkSystemStatus();
 
-  // Cek Member
   window.cekMember = async function() {
     const email = document.getElementById('buyerEmail').value;
     if(!email || !email.includes('@')) return;
-    
-    const userRef = doc(db, "users", email);
-    const snap = await getDoc(userRef);
+    const userRef = doc(db, "users", email); const snap = await getDoc(userRef);
     
     if(snap.exists()) {
-      const data = snap.data();
-      currentPoints = data.points || 0;
-      
+      const data = snap.data(); currentPoints = data.points || 0;
       if(currentPoints >= 300) { currentTier = "gold"; tierDiscount = 10; }
       else if(currentPoints >= 100) { currentTier = "silver"; tierDiscount = 5; }
       else { currentTier = "bronze"; tierDiscount = 0; }
-      
-      document.getElementById('userTier').innerText = `${currentTier.toUpperCase()} MEMBER (${currentPoints} Poin)`;
+      document.getElementById('userTier').innerText = `${currentTier.toUpperCase()} (${currentPoints} Poin)`;
     } else {
       currentPoints = 0; currentTier = "bronze"; tierDiscount = 0;
-      document.getElementById('userTier').innerText = `BRONZE MEMBER (0 Poin)`;
+      document.getElementById('userTier').innerText = `BRONZE (0 Poin)`;
     }
     applyPromo();
   }
 
-  // Hitung Harga
   window.updatePrice = function() {
     const item = document.getElementById('orderItem').value; const qty = parseInt(document.getElementById('orderQty').value) || 1; let hargaSatuan = 25000;
     if (item === 'Uncek Jumbo') hargaSatuan = 40000; if (item === 'Uncek Mix') hargaSatuan = 30000;
@@ -288,26 +167,38 @@
   }
   
   window.applyPromo = async function() {
-    const promo = document.getElementById('promoCode').value.toUpperCase(); 
-    let finalPrice = basePrice;
-    
+    const promo = document.getElementById('promoCode').value.toUpperCase(); let finalPrice = basePrice;
     if(tierDiscount > 0) finalPrice = finalPrice - (finalPrice * (tierDiscount / 100));
-
     if(promo.length > 0) {
-      const snap = await getDocs(collection(db, "promos"));
-      activePromos = {};
+      const snap = await getDocs(collection(db, "promos")); activePromos = {};
       snap.forEach(doc => { activePromos[doc.data().code] = doc.data().discount; });
       if(activePromos[promo]) finalPrice = finalPrice - (finalPrice * (activePromos[promo] / 100));
     }
-    
     document.getElementById('orderPrice').value = Math.round(finalPrice);
   }
   
   document.getElementById('orderItem').addEventListener('change', updatePrice); updatePrice();
   const refCode = new URLSearchParams(window.location.search).get('ref') || 'Langsung';
 
+  // FITUR WISHLIST (Local Storage)
+  window.simpanWishlist = function() {
+    const item = document.getElementById('orderItem').value; const qty = document.getElementById('orderQty').value;
+    localStorage.setItem('yunda_wishlist', JSON.stringify({ item, qty }));
+    alert("Menu favorit berhasil disimpan!");
+  }
+
+  // Load Wishlist pas buka web
+  window.addEventListener('load', () => {
+    const wishlist = localStorage.getItem('yunda_wishlist');
+    if(wishlist) {
+      const data = JSON.parse(wishlist);
+      document.getElementById('orderItem').value = data.item; document.getElementById('orderQty').value = data.qty;
+      updatePrice();
+    }
+  });
+
   window.buatPesanan = async function() {
-    if(isOffline) return alert("Sistem sedang maintenance!");
+    if(isOffline) return alert("Sistem maintenance!");
     const btn = document.getElementById('btnPesan'); const nama = document.getElementById('buyerName').value; const email = document.getElementById('buyerEmail').value; const itemVal = document.getElementById('orderItem').value; const qty = document.getElementById('orderQty').value; const pesanan = itemVal + " (" + qty + " porsi)"; const promo = document.getElementById('promoCode').value.toUpperCase(); const harga = parseInt(document.getElementById('orderPrice').value);
     
     if(!nama || !email || !pesanan || !harga) return alert("Isi semua data!"); if(harga < 20000) return alert("Minimal Rp 20.000!");
@@ -316,10 +207,7 @@
     try {
       await addDoc(collection(db, "pesanan"), { nama, email, pesanan, promo: promo || '-', harga, status: "pending", waktu: new Date(), ref: refCode, tier: currentTier });
       
-      const poinDidapat = Math.floor(harga / 10000);
-      const userRef = doc(db, "users", email);
-      const userSnap = await getDoc(userRef);
-      
+      const poinDidapat = Math.floor(harga / 10000); const userRef = doc(db, "users", email); const userSnap = await getDoc(userRef);
       if(userSnap.exists()) await updateDoc(userRef, { points: (userSnap.data().points || 0) + poinDidapat, lastOrder: new Date() });
       else await setDoc(userRef, { email: email, points: poinDidapat, lastOrder: new Date() });
 
@@ -331,30 +219,6 @@
   }
 
   window.copyTotal = function() { navigator.clipboard.writeText(document.getElementById('displayTotal').innerText).then(() => alert('Disalin!')); }
-  
-  // Fitur Spin & Track (Simpel)
-  window.openSpin = function() { document.getElementById('spinModal').style.display = 'flex'; }
-  window.spinDiskon = function() {
-    const btn = document.getElementById('btnSpin'); btn.disabled = true;
-    const prizes = ["ZONK", "Diskon 5%", "Diskon 10%", "Diskon 20%", "ZONK"];
-    let count = 0;
-    const interval = setInterval(() => {
-      document.getElementById('spinResult').innerText = prizes[Math.floor(Math.random() * prizes.length)];
-      count++;
-      if(count > 15) {
-        clearInterval(interval);
-        const finalPrize = prizes[Math.floor(Math.random() * prizes.length)];
-        document.getElementById('spinResult').innerText = finalPrize;
-        if(finalPrize !== "ZONK") {
-          const disc = parseInt(finalPrize.replace("Diskon ", "").replace("%", ""));
-          document.getElementById('promoCode').value = "SPIN" + disc;
-          alert(`Selamat! Kamu dapat ${finalPrize}. Kode promo SPIN${disc} otomatis dimasukkan.`);
-          document.getElementById('spinModal').style.display = 'none';
-        }
-        btn.disabled = false;
-      }
-    }, 100);
-  }
 </script>
 </body>
 </html>
