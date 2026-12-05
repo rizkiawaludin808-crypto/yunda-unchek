@@ -18,7 +18,6 @@
   #bg-video { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: -2; opacity: 0.4; }
   .video-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(26, 11, 46, 0.7) 0%, rgba(15, 12, 41, 0.8) 100%); z-index: -1; }
 
-  .music-btn { position: fixed; bottom: 20px; left: 20px; background: rgba(255,255,255,0.1); border: 1px solid var(--border); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 24px; cursor: pointer; z-index: 99; transition: 0.3s; backdrop-filter: blur(5px); }
   .btn-wa-float { position: fixed; bottom: 20px; right: 20px; background: var(--wa); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 32px; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); text-decoration: none; z-index: 99; }
 
   .card { background: var(--card-bg); backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: 30px; padding: 40px; width: 100%; max-width: 460px; box-shadow: 0 0 40px var(--primary-glow); z-index: 1; position: relative; }
@@ -48,7 +47,6 @@
 <video autoplay loop muted playsinline id="bg-video"><source src="background.mp4" type="video/mp4"></video>
 <div class="video-overlay"></div>
 
-<button class="music-btn" id="musicToggle">🔇</button>
 <a href="#" id="btnWA" target="_blank" class="btn-wa-float">💬</a>
 
 <div class="card">
@@ -108,14 +106,9 @@
   const music = document.getElementById('bgMusic');
   document.body.addEventListener('click', () => {
     if (music.paused) {
-      music.play().then(() => { document.getElementById('musicToggle').innerText = "🔊"; }).catch(e => console.log(e));
+      music.play().catch(e => console.log("Autoplay diblokir browser."));
     }
   }, { once: true });
-
-  document.getElementById('musicToggle').onclick = () => {
-    if (music.paused) { music.play(); document.getElementById('musicToggle').innerText = "🔊"; }
-    else { music.pause(); document.getElementById('musicToggle').innerText = "🔇"; }
-  }
 
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
   import { getFirestore, collection, addDoc, getDocs, query, where, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
