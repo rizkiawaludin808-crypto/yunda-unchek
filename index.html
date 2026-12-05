@@ -16,9 +16,9 @@
   body::before { content: ''; position: absolute; inset: 0; background-image: url('background.jpg'); background-size: cover; background-position: center; opacity: 0.6; z-index: -2; }
   body::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,10,12,0.5), rgba(10,10,12,0.9)); z-index: -1; }
 
-  /* Fake Order Toast */
+  /* FAKE ORDER NOTIF */
   .fake-toast {
-    position: fixed; bottom: 80px; left: 16px; background: rgba(20,20,25,0.9); backdrop-filter: blur(10px);
+    position: fixed; bottom: 80px; left: 16px; background: rgba(20,20,25,0.95); backdrop-filter: blur(10px);
     border: 1px solid var(--border); border-left: 3px solid var(--primary); padding: 10px 14px;
     border-radius: 8px; font-size: 11px; color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.5);
     z-index: 100; opacity: 0; transform: translateX(-20px); transition: all 0.5s ease; display: flex; align-items: center; gap: 8px;
@@ -42,8 +42,10 @@
   .btn-primary { width: 100%; background: var(--primary); color: #000; font-weight: 700; font-size: 14px; padding: 12px; border: none; border-radius: 10px; cursor: pointer; transition: 0.2s; margin-top: 8px; }
   .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
   .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+  
   .actions-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 16px; }
-  .btn-secondary { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text-main); padding: 8px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
+  .btn-secondary { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text-main); padding: 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+  .btn-secondary:hover { background: rgba(255,255,255,0.1); }
 
   #qrisArea { display: none; text-align: center; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
   .total-box { background: rgba(0,0,0,0.5); border: 1px dashed var(--primary); padding: 12px; border-radius: 10px; margin-bottom: 16px; cursor: pointer; }
@@ -55,8 +57,6 @@
 <body>
 <audio id="bgMusic" loop><source src="lagu.mp3" type="audio/mpeg"></audio>
 <a href="#" id="btnWA" target="_blank" class="wa-float">💬</a>
-
-<!-- Container Fake Order -->
 <div id="fakeOrderContainer"></div>
 
 <div class="card">
@@ -72,7 +72,11 @@
     <div class="form-group"><label>Jumlah Porsi</label><input type="number" id="orderQty" value="1" min="1" oninput="updatePrice()"></div>
     <div class="form-group"><label>Kode Promo (Opsional)</label><input type="text" id="promoCode" placeholder="Kode" oninput="applyPromo()" style="text-transform: uppercase;"></div>
     <div class="form-group"><label>Total Pembayaran</label><input type="number" id="orderPrice" readonly></div>
-    <div class="actions-grid"><button class="btn-secondary" onclick="openSpin()">🎲 Spin Diskon</button></div>
+    
+    <div class="actions-grid">
+      <button class="btn-secondary" onclick="openSpin()">🎲 Spin Diskon</button>
+    </div>
+    
     <button class="btn-primary" onclick="buatPesanan()" id="btnPesan">Konfirmasi Pesanan</button>
   </div>
   <div id="qrisArea">
@@ -83,6 +87,7 @@
   </div>
 </div>
 
+<!-- MODAL SPIN -->
 <div id="spinModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:100; justify-content:center; align-items:center; backdrop-filter:blur(8px);">
   <div style="background:#141419; padding:32px; border-radius:24px; text-align:center; max-width:300px; border:1px solid var(--border);">
     <h3 style="color:var(--primary); margin-bottom:16px;">Spin & Menangkan</h3>
@@ -93,13 +98,13 @@
 </div>
 
 <script type="module">
-  // --- FIX AUDIO (Global Click) ---
+  // --- AUDIO AUTOPLAY ---
   const music = document.getElementById('bgMusic');
   document.body.addEventListener('click', () => { 
-    if (music.paused) { music.play().catch(e => console.log("Autoplay diblokir browser.")); } 
+    if (music.paused) { music.play().catch(e => console.log("Autoplay diblokir.")); } 
   }, { once: true });
 
-  // --- FAKE ORDER NOTIFICATION ---
+  // --- FAKE ORDER ---
   const names = ["Budi", "Siti", "Andi", "Rina", "Joko", "Dewi", "Agus", "Putri", "Fajar", "Lestari"];
   const cities = ["Jakarta", "Surabaya", "Bandung", "Medan", "Semarang", "Makassar", "Palembang", "Tangerang"];
   const items = ["Uncek Spesial", "Uncek Jumbo", "Uncek Mix"];
@@ -118,8 +123,8 @@
     setTimeout(() => toast.classList.add('show'), 100);
     setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 500); }, 5000);
   }
-  setInterval(showFakeOrder, 12000); // Muncul tiap 12 detik
-  setTimeout(showFakeOrder, 3000); // Muncul pertama kali setelah 3 detik
+  setInterval(showFakeOrder, 12000); 
+  setTimeout(showFakeOrder, 3000); 
 
   // --- LOGIKA APLIKASI ---
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -176,7 +181,7 @@
 
   window.copyTotal = function() { navigator.clipboard.writeText(document.getElementById('displayTotal').innerText).then(() => alert('Disalin!')); }
   
-  // FIX SPIN DISKON
+  // SPIN DISKON
   window.openSpin = function() { document.getElementById('spinModal').style.display = 'flex'; }
   window.spinDiskon = function() {
     const btn = document.getElementById('btnSpin'); btn.disabled = true;
