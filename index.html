@@ -16,7 +16,7 @@
   body::before { content: ''; position: absolute; inset: 0; background-image: url('background.jpg'); background-size: cover; background-position: center; opacity: 0.6; z-index: -2; }
   body::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,10,12,0.5), rgba(10,10,12,0.9)); z-index: -1; }
 
-  /* NOTIF FAKE ORDER */
+  /* Fake Order Toast */
   .fake-toast {
     position: fixed; top: 16px; left: 16px; background: rgba(20,20,25,0.95); backdrop-filter: blur(10px);
     border: 1px solid var(--border); border-left: 3px solid var(--primary); padding: 10px 14px;
@@ -90,13 +90,13 @@
 </div>
 
 <script type="module">
-  // --- 1. AUDIO AUTOPLAY (GLOBAL KLIK) ---
+  // 1. AUDIO AUTOPLAY PAKSA
   const music = document.getElementById('bgMusic');
   document.body.addEventListener('click', () => { 
     if (music.paused) { music.play().catch(e => console.log("Autoplay diblokir.")); } 
   }, { once: true });
 
-  // --- 2. FAKE ORDER (MUNCUL DI ATAS) ---
+  // 2. FAKE ORDER (PEMBELI)
   const names = ["Budi", "Siti", "Andi", "Rina", "Joko", "Dewi", "Agus", "Putri", "Fajar", "Lestari"];
   const cities = ["Jakarta", "Surabaya", "Bandung", "Medan", "Semarang", "Makassar", "Palembang", "Tangerang"];
   const items = ["Uncek Spesial", "Uncek Jumbo", "Uncek Mix"];
@@ -118,7 +118,7 @@
   setInterval(showFakeOrder, 12000); 
   setTimeout(showFakeOrder, 3000); 
 
-  // --- 3. LOGIKA APLIKASI ---
+  // 3. LOGIKA APLIKASI
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
   import { getFirestore, collection, addDoc, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
   const firebaseConfig = { apiKey: "AIzaSyAbMn1tNPOnEiuv1UCKx-jLmp3khGjPdBQ", authDomain: "yunda-unchek.firebaseapp.com", projectId: "yunda-unchek", storageBucket: "yunda-unchek.firebasestorage.app", messagingSenderId: "553837941733", appId: "1:553837941733:web:cd2bca8e88cfb42922950c" };
