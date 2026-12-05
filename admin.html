@@ -7,53 +7,47 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-  :root { --bg: #0a0a0c; --card-bg: rgba(20, 20, 25, 0.6); --border: rgba(255, 255, 255, 0.08); --primary: #e5b87f; --text-main: #ffffff; --text-muted: #8b8b93; --success: #10b981; --danger: #ef4444; }
+  :root { --bg: #0a0a0c; --card-bg: rgba(20, 20, 25, 0.35); --border: rgba(255, 255, 255, 0.1); --primary: #e5b87f; --text-main: #ffffff; --text-muted: #a1a1aa; --success: #10b981; --danger: #ef4444; }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-  body { background: var(--bg); color: var(--text-main); padding: 24px; min-height: 100vh; display: none; position: relative; overflow-x: hidden; }
-  
-  body::before { content: ''; position: absolute; inset: 0; background-image: url('background.jpg'); background-size: cover; background-position: center; opacity: 0.3; z-index: -2; }
-  body::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,10,12,0.7), rgba(10,10,12,0.95)); z-index: -1; }
+  body { background: var(--bg); color: var(--text-main); padding: 16px; min-height: 100vh; display: none; position: relative; overflow-x: hidden; }
+  body::before { content: ''; position: absolute; inset: 0; background-image: url('background.jpg'); background-size: cover; background-position: center; opacity: 0.4; z-index: -2; }
+  body::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,10,12,0.6), rgba(10,10,12,0.95)); z-index: -1; }
 
   .container { max-width: 1000px; margin: 0 auto; position: relative; z-index: 1; }
-  .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 24px; }
-  h1 { font-weight: 700; font-size: 20px; letter-spacing: 1px; } h1 span { color: var(--primary); }
-  .logout-btn { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 12px; }
-  
-  .menu { display: flex; gap: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 12px; overflow-x: auto; }
-  .menu-btn { background: transparent; border: none; color: var(--text-muted); font-weight: 600; font-size: 13px; cursor: pointer; padding: 8px 0; border-bottom: 2px solid transparent; white-space: nowrap; transition: 0.2s; }
+  .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px; }
+  h1 { font-weight: 700; font-size: 18px; letter-spacing: 1px; } h1 span { color: var(--primary); }
+  .logout-btn { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 11px; }
+  .menu { display: flex; gap: 12px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; overflow-x: auto; }
+  .menu-btn { background: transparent; border: none; color: var(--text-muted); font-weight: 600; font-size: 12px; cursor: pointer; padding: 8px 0; border-bottom: 2px solid transparent; white-space: nowrap; }
   .menu-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+  .tab-content { display: none; } .tab-content.active { display: block; }
   
-  .tab-content { display: none; } .tab-content.active { display: block; animation: fadeIn 0.4s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-  
-  .dashboard-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin-bottom: 24px; }
-  .stat-card { background: var(--card-bg); border: 1px solid var(--border); padding: 20px; border-radius: 16px; backdrop-filter: blur(10px); }
-  .stat-card label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 8px; }
-  .stat-card .value { font-size: 20px; font-weight: 700; color: var(--text-main); } 
+  .dashboard-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .stat-card { background: var(--card-bg); border: 1px solid var(--border); padding: 16px; border-radius: 12px; backdrop-filter: blur(10px); }
+  .stat-card label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; display: block; margin-bottom: 6px; }
+  .stat-card .value { font-size: 18px; font-weight: 700; color: var(--text-main); } 
   .stat-card .value.highlight { color: var(--primary); }
+  .chart-container { background: var(--card-bg); padding: 16px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 20px; backdrop-filter: blur(10px); }
   
-  .chart-container { background: var(--card-bg); padding: 20px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 24px; backdrop-filter: blur(10px); }
-  
-  .order-list { display: grid; gap: 16px; }
-  .order-card { background: var(--card-bg); border: 1px solid var(--border); padding: 20px; border-radius: 16px; backdrop-filter: blur(10px); }
-  .order-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
-  .order-name { font-size: 15px; font-weight: 600; }
-  .order-email { font-size: 12px; color: var(--text-muted); }
-  .order-details { display: flex; gap: 20px; margin-top: 12px; font-size: 13px; }
-  .badge { padding: 4px 10px; border-radius: 20px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+  .order-list { display: grid; gap: 12px; }
+  .order-card { background: var(--card-bg); border: 1px solid var(--border); padding: 16px; border-radius: 12px; backdrop-filter: blur(10px); }
+  .order-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+  .order-name { font-size: 14px; font-weight: 600; }
+  .order-email { font-size: 11px; color: var(--text-muted); }
+  .order-details { display: flex; gap: 16px; margin-top: 8px; font-size: 12px; }
+  .badge { padding: 3px 8px; border-radius: 12px; font-size: 9px; font-weight: 700; text-transform: uppercase; }
   .badge.pending { background: rgba(229, 184, 127, 0.1); color: var(--primary); border: 1px solid rgba(229, 184, 127, 0.3); }
   .badge.sukses { background: rgba(16, 185, 129, 0.1); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.3); }
-  
   .btn-sm { padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; border: none; }
   .btn-success { background: var(--success); color: #fff; }
   .btn-danger { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
   
-  .form-card { background: var(--card-bg); padding: 24px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 20px; }
-  .form-card input, .form-card select { width: 100%; padding: 12px; margin-bottom: 12px; background: rgba(0,0,0,0.3); border: 1px solid var(--border); color: #fff; border-radius: 8px; font-size: 13px; }
-  .form-card button { background: var(--primary); color: #000; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  .form-card { background: var(--card-bg); padding: 20px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 16px; backdrop-filter: blur(10px); }
+  .form-card input, .form-card select { width: 100%; padding: 10px; margin-bottom: 10px; background: rgba(0,0,0,0.4); border: 1px solid var(--border); color: #fff; border-radius: 8px; font-size: 12px; }
+  .form-card button { background: var(--primary); color: #000; padding: 10px 20px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px; }
   
   table { width: 100%; border-collapse: collapse; text-align: left; }
-  th, td { padding: 16px; border-bottom: 1px solid var(--border); font-size: 13px; } th { color: var(--text-muted); font-weight: 500; }
+  th, td { padding: 12px; border-bottom: 1px solid var(--border); font-size: 12px; } th { color: var(--text-muted); font-weight: 500; }
 </style>
 </head>
 <body>
@@ -84,30 +78,30 @@
 
   <div id="tab-promo" class="tab-content">
     <div class="form-card">
-      <h3 style="margin-bottom: 16px; font-size: 16px;">Buat Kode Promo</h3>
+      <h3 style="margin-bottom: 12px; font-size: 14px;">Buat Kode Promo</h3>
       <input type="text" id="newPromoCode" placeholder="Kode (Cth: SAKURA20)" style="text-transform: uppercase;">
       <input type="number" id="newPromoDisc" placeholder="Diskon (%)">
       <button onclick="tambahPromo()">Simpan Promo</button>
     </div>
-    <div style="background:var(--card-bg); border-radius:16px; border:1px solid var(--border); overflow-x:auto; backdrop-filter: blur(10px);">
+    <div style="background:var(--card-bg); border-radius:12px; border:1px solid var(--border); overflow-x:auto; backdrop-filter: blur(10px);">
       <table><thead><tr><th>Kode</th><th>Diskon</th><th>Aksi</th></tr></thead><tbody id="tablePromo"><tr><td colspan="3" style="text-align:center;">Memuat...</td></tr></tbody></table>
     </div>
   </div>
 
   <div id="tab-reseller" class="tab-content">
     <div class="form-card">
-      <h3 style="margin-bottom: 16px; font-size: 16px;">Tambah Reseller</h3>
+      <h3 style="margin-bottom: 12px; font-size: 14px;">Tambah Reseller</h3>
       <input type="email" id="newResellerEmail" placeholder="email@gmail.com">
       <button onclick="tambahReseller()">Buat Akun</button>
     </div>
-    <div style="background:var(--card-bg); border-radius:16px; border:1px solid var(--border); overflow-x:auto; backdrop-filter: blur(10px);">
+    <div style="background:var(--card-bg); border-radius:12px; border:1px solid var(--border); overflow-x:auto; backdrop-filter: blur(10px);">
       <table><thead><tr><th>Email</th><th>Klik</th><th>Closing</th><th>Komisi</th></tr></thead><tbody id="tableReseller"><tr><td colspan="4" style="text-align:center;">Memuat...</td></tr></tbody></table>
     </div>
   </div>
 
   <div id="tab-config" class="tab-content">
     <div class="form-card">
-      <h3 style="margin-bottom: 16px; font-size: 16px;">Sistem Status</h3>
+      <h3 style="margin-bottom: 12px; font-size: 14px;">Sistem Status</h3>
       <select id="systemStatus">
         <option value="online">Online (Buka Order)</option>
         <option value="offline">Offline (Tutup Order)</option>
@@ -158,7 +152,7 @@
               <div><span style="color:var(--text-muted)">Pesanan:</span> ${data.pesanan}</div>
               <div><span style="color:var(--text-muted)">Total:</span> <b>Rp ${data.harga.toLocaleString('id-ID')}</b></div>
             </div>
-            <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+            <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
               ${data.status === 'pending' ? `<button class="btn-sm btn-success" onclick="verifikasi('${id}')">Verifikasi</button>` : ''}
               <button class="btn-sm btn-danger" onclick="hapus('${id}')">Hapus</button>
             </div>
@@ -178,9 +172,48 @@
     });
   }
 
-  // Load Promos, Config, Tambah Promo, Hapus Promo, Verifikasi, Hapus, Tambah Reseller
-  // (Fungsi-fungsi ini isinya sama persis kayak kode sebelumnya, cuma styling yang berubah)
-  // ...
+  // FIX VERIFIKASI: Pastikan ID yang dikirim bener dan update status
+  window.verifikasi = async function(id) { 
+    if(confirm("Verifikasi pembayaran ini?")) { 
+      try {
+        await updateDoc(doc(db, "pesanan", id), { status: "sukses" });
+        alert("Pesanan berhasil diverifikasi!");
+      } catch(e) {
+        alert("Gagal verifikasi: " + e.message);
+      }
+    } 
+  }
+  
+  window.hapus = async function(id) { if(confirm("Hapus pesanan ini?")) { await deleteDoc(doc(db, "pesanan", id)); } }
+  
+  // Fungsi Lainnya
+  function loadPromos() {
+    onSnapshot(collection(db, "promos"), (snapshot) => {
+      const tbody = document.getElementById('tablePromo'); tbody.innerHTML = "";
+      if(snapshot.empty) { tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;">Belum ada promo.</td></tr>`; return; }
+      snapshot.forEach(docSnap => { const d = docSnap.data(); tbody.innerHTML += `<tr><td><b>${d.code}</b></td><td>${d.discount}%</td><td><button class="btn-sm btn-danger" onclick="hapusPromo('${docSnap.id}')">Hapus</button></td></tr>`; });
+    });
+  }
+
+  async function loadConfig() {
+    const snap = await getDoc(doc(db, "config", "system"));
+    if(snap.exists()) { document.getElementById('systemStatus').value = snap.data().status; }
+  }
+  window.updateConfig = async function() {
+    const status = document.getElementById('systemStatus').value;
+    await setDoc(doc(db, "config", "system"), { status: status });
+    alert("Sistem diupdate: " + status);
+  }
+  window.tambahPromo = async function() {
+    const code = document.getElementById('newPromoCode').value.toUpperCase(); const disc = parseInt(document.getElementById('newPromoDisc').value);
+    if(!code || !disc) return alert("Isi kode dan diskon!");
+    try { await setDoc(doc(db, "promos", code), { code: code, discount: disc }); alert("Promo ditambahkan!"); document.getElementById('newPromoCode').value = ""; document.getElementById('newPromoDisc').value = ""; } catch(e) { alert(e.message); }
+  }
+  window.hapusPromo = async function(id) { if(confirm("Hapus promo ini?")) { await deleteDoc(doc(db, "promos", id)); } }
+  window.tambahReseller = async function() {
+    const email = document.getElementById('newResellerEmail').value; if(!email) return alert("Email wajib diisi!");
+    try { const userCred = await createUserWithEmailAndPassword(auth, email, "reseller123"); await setDoc(doc(db, "resellers", userCred.user.uid), { email: email, klik: 0, closing: 0, komisi: 0, waktuDibuat: new Date() }); alert("Reseller dibuat!"); } catch(e) { alert("Gagal: " + e.message); }
+  }
 </script>
 </body>
 </html>
