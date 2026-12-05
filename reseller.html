@@ -6,9 +6,16 @@
 <title>RESELLER — YUNDA UNCHEK</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #0a0a0c; --card-bg: rgba(20, 20, 25, 0.35); --border: rgba(255, 255, 255, 0.1); --primary: #e5b87f; --text-main: #ffffff; --text-muted: #a1a1aa; --success: #10b981; --danger: #ef4444; }
+  :root { 
+    --bg: #0a0a0c; --card-bg: rgba(20, 20, 25, 0.35); --border: rgba(255, 255, 255, 0.1); 
+    --primary: #e5b87f; --text-main: #ffffff; --text-muted: #a1a1aa; 
+    --success: #10b981; --danger: #ef4444; 
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-  body { background: var(--bg); color: var(--text-main); padding: 16px; min-height: 100vh; display: flex; justify-content: center; position: relative; overflow-x: hidden; }
+  body { 
+    background: var(--bg); color: var(--text-main); padding: 16px; min-height: 100vh; 
+    display: flex; justify-content: center; position: relative; overflow-x: hidden; 
+  }
   body::before { content: ''; position: absolute; inset: 0; background-image: url('background.jpg'); background-size: cover; background-position: center; opacity: 0.4; z-index: -2; }
   body::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,10,12,0.6), rgba(10,10,12,0.95)); z-index: -1; }
 
@@ -72,8 +79,19 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
   import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
   import { getFirestore, collection, onSnapshot, doc, getDoc, query, where, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-  const firebaseConfig = { apiKey: "AIzaSyAbMn1tNPOnEiuv1UCKx-jLmp3khGjPdBQ", authDomain: "yunda-unchek.firebaseapp.com", projectId: "yunda-unchek", storageBucket: "yunda-unchek.firebasestorage.app", messagingSenderId: "553837941733", appId: "1:553837941733:web:cd2bca8e88cfb42922950c" };
-  const app = initializeApp(firebaseConfig); const auth = getAuth(app); const db = getFirestore(app);
+  
+  const firebaseConfig = { 
+    apiKey: "AIzaSyAbMn1tNPOnEiuv1UCKx-jLmp3khGjPdBQ", 
+    authDomain: "yunda-unchek.firebaseapp.com", 
+    projectId: "yunda-unchek", 
+    storageBucket: "yunda-unchek.firebasestorage.app", 
+    messagingSenderId: "553837941733", 
+    appId: "1:553837941733:web:cd2bca8e88cfb42922950c" 
+  };
+  
+  const app = initializeApp(firebaseConfig); 
+  const auth = getAuth(app); 
+  const db = getFirestore(app);
   let currentUID = "";
 
   onAuthStateChanged(auth, async (user) => {
@@ -82,12 +100,23 @@
       document.getElementById('resellerName').innerText = user.email.split('@')[0];
       document.getElementById('refLink').innerText = `${window.location.origin}/?ref=${user.uid}`;
       
-      const resellerRef = doc(db, "resellers", user.uid); const docSnap = await getDoc(resellerRef);
-      if (docSnap.exists()) { const data = docSnap.data(); document.getElementById('totalKlik').innerText = data.klik || 0; document.getElementById('totalKomisi').innerText = "Rp " + (data.komisi || 0).toLocaleString('id-ID'); }
+      const resellerRef = doc(db, "resellers", user.uid); 
+      const docSnap = await getDoc(resellerRef);
+      
+      if (docSnap.exists()) { 
+        const data = docSnap.data(); 
+        document.getElementById('totalKlik').innerText = data.klik || 0; 
+        document.getElementById('totalKomisi').innerText = "Rp " + (data.komisi || 0).toLocaleString('id-ID'); 
+      }
 
-      onSnapshot(query(collection(db, "pesanan"), where("ref", "==", user.uid), orderBy("waktu", "desc")), (snapshot) => {
+      // Tampilkan Orderan Berdasarkan Ref ID (Read-Only)
+      const q = query(collection(db, "pesanan"), where("ref", "==", user.uid), orderBy("waktu", "desc"));
+      onSnapshot(q, (snapshot) => {
         const list = document.getElementById('resellerOrderList'); list.innerHTML = "";
-        if(snapshot.empty) { list.innerHTML = `<div style="text-align:center; color:#aaa;">Belum ada pesanan dari link Anda.</div>`; return; }
+        if(snapshot.empty) { 
+          list.innerHTML = `<div style="text-align:center; color:#aaa;">Belum ada pesanan dari link Anda.</div>`; 
+          return; 
+        }
         
         snapshot.forEach(docSnap => {
           const data = docSnap.data();
@@ -105,11 +134,20 @@
         });
       });
 
-    } else { window.location.href = 'login.html'; }
+    } else { 
+      window.location.href = 'login.html'; 
+    }
   });
 
-  window.copyLink = function() { const link = document.getElementById('refLink').innerText; navigator.clipboard.writeText(link); alert("Link berhasil disalin!"); }
-  window.logout = function() { signOut(auth).then(() => { window.location.href = 'login.html'; }); }
+  window.copyLink = function() { 
+    const link = document.getElementById('refLink').innerText; 
+    navigator.clipboard.writeText(link); 
+    alert("Link berhasil disalin!"); 
+  }
+  
+  window.logout = function() { 
+    signOut(auth).then(() => { window.location.href = 'login.html'; }); 
+  }
 </script>
 </body>
 </html>
