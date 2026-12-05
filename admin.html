@@ -7,88 +7,47 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-  :root { 
-    --bg-grad: linear-gradient(to right, #24243e, #302b63, #0f0c29); 
-    --card-bg: rgba(255,255,255,0.05); 
-    --border: rgba(255,255,255,0.1); 
-    --primary: #ff6b81; 
-    --text-main: #f1f2f6; 
-    --text-muted: #a4b0be; 
-    --success: #2ed573; 
-    --warning: #ffc107; 
-    --danger: #ff4757; 
-  }
+  :root { --bg-grad: linear-gradient(to right, #1a0b2e, #2a1a4a); --card-bg: rgba(255,255,255,0.05); --border: rgba(255, 105, 180, 0.2); --primary: #ff6b81; --text-main: #f1f2f6; --text-muted: #a4b0be; --success: #2ed573; --warning: #ffc107; --danger: #ff4757; }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
   body { background: var(--bg-grad); color: var(--text-main); padding: 20px; min-height: 100vh; display: none; }
   .container { max-width: 1000px; margin: 0 auto; }
-  
   .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 24px; }
-  h1 { font-weight: 700; font-size: 22px; } 
-  h1 span { color: var(--primary); }
-  .logout-btn { background: transparent; border: 1px solid var(--danger); color: var(--danger); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s; }
-  .logout-btn:hover { background: rgba(255, 71, 87, 0.1); }
-  
+  h1 { font-weight: 700; font-size: 22px; } h1 span { color: var(--primary); }
+  .logout-btn { background: transparent; border: 1px solid var(--danger); color: var(--danger); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
   .menu { display: flex; gap: 10px; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 10px; overflow-x: auto; }
-  .menu-btn { background: transparent; border: none; color: var(--text-muted); font-weight: 600; font-size: 14px; cursor: pointer; padding: 10px; border-bottom: 2px solid transparent; white-space: nowrap; transition: 0.3s; }
+  .menu-btn { background: transparent; border: none; color: var(--text-muted); font-weight: 600; font-size: 14px; cursor: pointer; padding: 10px; border-bottom: 2px solid transparent; white-space: nowrap; }
   .menu-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
-  
-  .tab-content { display: none; } 
-  .tab-content.active { display: block; animation: fadeIn 0.4s ease; }
+  .tab-content { display: none; } .tab-content.active { display: block; animation: fadeIn 0.4s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-  
   .dashboard-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-bottom: 24px; }
   .stat-card { background: var(--card-bg); border: 1px solid var(--border); padding: 20px; border-radius: 16px; }
   .stat-card label { font-size: 12px; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 8px; }
-  .stat-card .value { font-size: 22px; font-weight: 700; color: var(--success); } 
-  .stat-card .value.pending { color: var(--warning); }
-  
+  .stat-card .value { font-size: 22px; font-weight: 700; color: var(--success); } .stat-card .value.pending { color: var(--warning); }
   .chart-container { background: var(--card-bg); padding: 20px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 24px; }
-  .prediction-box { background: rgba(46, 213, 115, 0.1); border: 1px solid var(--success); padding: 15px; border-radius: 10px; margin-bottom: 20px; color: var(--success); font-weight: 600; display: none; }
-  
   .order-list { display: grid; gap: 16px; }
   .order-card { background: var(--card-bg); border: 1px solid var(--border); padding: 20px; border-radius: 16px; }
-  .order-card.pending { border-left: 4px solid var(--warning); }
-  .order-card.sukses { border-left: 4px solid var(--success); }
-  .order-card.expired { border-left: 4px solid var(--danger); opacity: 0.7; }
+  .order-card.pending { border-left: 4px solid var(--warning); } .order-card.sukses { border-left: 4px solid var(--success); }
   .order-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
-  .order-time { font-size: 11px; color: var(--text-muted); }
-  .order-name { font-size: 16px; font-weight: 700; margin-top: 4px; }
+  .order-time { font-size: 11px; color: var(--text-muted); } .order-name { font-size: 16px; font-weight: 700; margin-top: 4px; }
   .order-email { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; display: block; }
   .order-details { background: rgba(0,0,0,0.3); padding: 12px; border-radius: 8px; margin-bottom: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .detail-item label { display: block; font-size: 10px; color: var(--text-muted); margin-bottom: 2px; }
-  .detail-item .value { font-size: 13px; font-weight: 600; }
-  .price-highlight { color: var(--success); }
+  .detail-item .value { font-size: 13px; font-weight: 600; } .price-highlight { color: var(--success); }
   .order-actions { display: flex; gap: 10px; justify-content: flex-end; }
-  
-  .btn-sm { padding: 8px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; border: none; transition: 0.2s; }
-  .btn-success { background: var(--success); color: #000; } 
-  .btn-success:hover { filter: brightness(1.1); }
-  .btn-danger { background: rgba(255, 71, 87, 0.1); color: var(--danger); border: 1px solid rgba(255, 71, 87, 0.3); }
-  .btn-danger:hover { background: rgba(255, 71, 87, 0.2); }
-  
+  .btn-sm { padding: 8px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; border: none; }
+  .btn-success { background: var(--success); color: #000; } .btn-danger { background: rgba(255, 71, 87, 0.1); color: var(--danger); border: 1px solid rgba(255, 71, 87, 0.3); }
   .badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
-  .badge.pending { background: rgba(255, 193, 7, 0.15); color: var(--warning); } 
-  .badge.sukses { background: rgba(46, 213, 115, 0.15); color: var(--success); }
-  .badge.expired { background: rgba(255, 71, 87, 0.15); color: var(--danger); }
-  
+  .badge.pending { background: rgba(255, 193, 7, 0.15); color: var(--warning); } .badge.sukses { background: rgba(46, 213, 115, 0.15); color: var(--success); }
   .form-card { background: var(--card-bg); padding: 24px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 20px; }
-  .form-card input, .form-card select { width: 100%; padding: 12px; margin-bottom: 12px; background: #000; border: 1px solid #333; color: #fff; border-radius: 8px; outline: none; }
-  .form-card input:focus, .form-card select:focus { border-color: var(--primary); }
-  .form-card button { background: var(--primary); color: #fff; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.2s; }
-  .form-card button:hover { filter: brightness(1.1); }
-  
+  .form-card input, .form-card select { width: 100%; padding: 12px; margin-bottom: 12px; background: #000; border: 1px solid #333; color: #fff; border-radius: 8px; }
+  .form-card button { background: var(--primary); color: #fff; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
   table { width: 100%; border-collapse: collapse; text-align: left; }
-  th, td { padding: 16px; border-bottom: 1px solid var(--border); font-size: 13px; } 
-  th { color: var(--text-muted); font-weight: 600; }
+  th, td { padding: 16px; border-bottom: 1px solid var(--border); font-size: 13px; } th { color: var(--text-muted); font-weight: 600; }
 </style>
 </head>
 <body>
 <div class="container">
-  <div class="header">
-    <h1>YUNDA <span>UNCHEK</span> — SUPER ADMIN</h1>
-    <button class="logout-btn" onclick="logout()">Keluar</button>
-  </div>
-  
+  <div class="header"><h1>YUNDA <span>UNCHEK</span> — SUPER ADMIN</h1><button class="logout-btn" onclick="logout()">Keluar</button></div>
   <div class="menu">
     <button class="menu-btn active" onclick="showTab('dashboard')">Dashboard</button>
     <button class="menu-btn" onclick="showTab('pesanan')">Pesanan</button>
@@ -97,9 +56,7 @@
     <button class="menu-btn" onclick="showTab('config')">Config</button>
   </div>
   
-  <!-- TAB DASHBOARD -->
   <div id="tab-dashboard" class="tab-content active">
-    <div class="prediction-box" id="aiPrediction">AI Prediction loading...</div>
     <div class="dashboard-stats">
       <div class="stat-card"><label>Total Omzet</label><div class="value" id="statOmzet">Rp 0</div></div>
       <div class="stat-card"><label>Pesanan Sukses</label><div class="value total" id="statSukses">0</div></div>
@@ -108,14 +65,10 @@
     <div class="chart-container"><canvas id="salesChart"></canvas></div>
   </div>
 
-  <!-- TAB PESANAN -->
   <div id="tab-pesanan" class="tab-content">
-    <div id="orderList" class="order-list">
-      <div style="text-align:center; color:#aaa;">Memuat data...</div>
-    </div>
+    <div id="orderList" class="order-list"><div style="text-align:center; color:#aaa;">Memuat data...</div></div>
   </div>
 
-  <!-- TAB PROMO -->
   <div id="tab-promo" class="tab-content">
     <div class="form-card">
       <h3>Buat Kode Promo</h3>
@@ -124,14 +77,10 @@
       <button onclick="tambahPromo()">Simpan Promo</button>
     </div>
     <div style="background:var(--card-bg); border-radius:16px; border:1px solid var(--border); overflow-x:auto;">
-      <table>
-        <thead><tr><th>Kode</th><th>Diskon</th><th>Aksi</th></tr></thead>
-        <tbody id="tablePromo"><tr><td colspan="3" style="text-align:center;">Memuat...</td></tr></tbody>
-      </table>
+      <table><thead><tr><th>Kode</th><th>Diskon</th><th>Aksi</th></tr></thead><tbody id="tablePromo"><tr><td colspan="3" style="text-align:center;">Memuat...</td></tr></tbody></table>
     </div>
   </div>
 
-  <!-- TAB RESELLER -->
   <div id="tab-reseller" class="tab-content">
     <div class="form-card">
       <h3>Tambah Reseller</h3>
@@ -139,14 +88,10 @@
       <button onclick="tambahReseller()">Buat Akun</button>
     </div>
     <div style="background:var(--card-bg); border-radius:16px; border:1px solid var(--border); overflow-x:auto;">
-      <table>
-        <thead><tr><th>Email</th><th>Klik</th><th>Closing</th><th>Komisi</th></tr></thead>
-        <tbody id="tableReseller"><tr><td colspan="4" style="text-align:center;">Memuat...</td></tr></tbody>
-      </table>
+      <table><thead><tr><th>Email</th><th>Klik</th><th>Closing</th><th>Komisi</th></tr></thead><tbody id="tableReseller"><tr><td colspan="4" style="text-align:center;">Memuat...</td></tr></tbody></table>
     </div>
   </div>
 
-  <!-- TAB CONFIG -->
   <div id="tab-config" class="tab-content">
     <div class="form-card">
       <h3>Sistem Status</h3>
@@ -164,156 +109,64 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
   import { getAuth, onAuthStateChanged, signOut, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
   import { getFirestore, collection, onSnapshot, doc, updateDoc, deleteDoc, setDoc, query, orderBy, where, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-  
-  const firebaseConfig = { 
-    apiKey: "AIzaSyAbMn1tNPOnEiuv1UCKx-jLmp3khGjPdBQ", 
-    authDomain: "yunda-unchek.firebaseapp.com", 
-    projectId: "yunda-unchek", 
-    storageBucket: "yunda-unchek.firebasestorage.app", 
-    messagingSenderId: "553837941733", 
-    appId: "1:553837941733:web:cd2bca8e88cfb42922950c" 
-  };
-  
-  const app = initializeApp(firebaseConfig); 
-  const auth = getAuth(app); 
-  const db = getFirestore(app);
-  let salesChartInstance = null; 
-  let allOrders = [];
+  const firebaseConfig = { apiKey: "AIzaSyAbMn1tNPOnEiuv1UCKx-jLmp3khGjPdBQ", authDomain: "yunda-unchek.firebaseapp.com", projectId: "yunda-unchek", storageBucket: "yunda-unchek.firebasestorage.app", messagingSenderId: "553837941733", appId: "1:553837941733:web:cd2bca8e88cfb42922950c" };
+  const app = initializeApp(firebaseConfig); const auth = getAuth(app); const db = getFirestore(app);
+  let salesChartInstance = null; let allOrders = [];
 
-  onAuthStateChanged(auth, (user) => { 
-    if (user && user.email === 'admin@yunda.com') { 
-      document.body.style.display = 'block'; 
-      loadData(); 
-      loadPromos(); 
-      loadConfig(); 
-    } else { 
-      window.location.href = 'login.html'; 
-    } 
-  });
-  
+  onAuthStateChanged(auth, (user) => { if (user && user.email === 'admin@yunda.com') { document.body.style.display = 'block'; loadData(); loadPromos(); loadConfig(); } else { window.location.href = 'login.html'; } });
   window.logout = function() { signOut(auth).then(() => { window.location.href = 'login.html'; }); }
-  
-  window.showTab = function(tabName) { 
-    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active')); 
-    document.querySelectorAll('.menu-btn').forEach(el => el.classList.remove('active')); 
-    document.getElementById(`tab-${tabName}`).classList.add('active'); 
-    event.target.classList.add('active'); 
-  }
+  window.showTab = function(tabName) { document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active')); document.querySelectorAll('.menu-btn').forEach(el => el.classList.remove('active')); document.getElementById(`tab-${tabName}`).classList.add('active'); event.target.classList.add('active'); }
 
   function loadData() {
     onSnapshot(query(collection(db, "pesanan"), orderBy("waktu", "desc")), (snapshot) => {
-      const list = document.getElementById('orderList'); 
-      list.innerHTML = ""; 
-      allOrders = [];
-      let omzet = 0, sukses = 0, pending = 0; 
-      let chartLabels = []; 
-      let chartData = {};
-      
-      if(snapshot.empty) { 
-        list.innerHTML = `<div style="text-align:center; color:#aaa;">Belum ada pesanan.</div>`; 
-        return; 
-      }
+      const list = document.getElementById('orderList'); list.innerHTML = ""; allOrders = [];
+      let omzet = 0, sukses = 0, pending = 0; let chartLabels = []; let chartData = {};
+      if(snapshot.empty) { list.innerHTML = `<div style="text-align:center; color:#aaa;">Belum ada pesanan.</div>`; return; }
       
       snapshot.forEach(docSnap => {
-        const data = docSnap.data(); 
-        const id = docSnap.id; 
-        allOrders.push({id, data});
+        const data = docSnap.data(); const id = docSnap.id; allOrders.push({id, data});
+        if(data.status === 'sukses') { omzet += data.harga; sukses++; } if(data.status === 'pending') { pending++; }
+        const tgl = data.waktu ? data.waktu.toDate().toLocaleDateString('id-ID') : '-'; chartData[tgl] = (chartData[tgl] || 0) + data.harga;
         
-        if(data.status === 'sukses') { omzet += data.harga; sukses++; } 
-        if(data.status === 'pending') { 
-          pending++; 
-          // AUTO EXPIRED (Cek jika pending lebih dari 60 menit)
-          if(data.waktu) {
-             const diffMins = (new Date() - data.waktu.toDate()) / 60000;
-             if(diffMins > 60) { updateDoc(doc(db, "pesanan", id), { status: "expired" }); }
-          }
+        if(data.status === 'pending' && data.waktu) {
+           const diffMins = (new Date() - data.waktu.toDate()) / 60000;
+           if(diffMins > 60) { updateDoc(doc(db, "pesanan", id), { status: "expired" }); }
         }
-        
-        const tgl = data.waktu ? data.waktu.toDate().toLocaleDateString('id-ID') : '-'; 
-        chartData[tgl] = (chartData[tgl] || 0) + data.harga;
-        
+
         list.innerHTML += `
           <div class="order-card ${data.status}">
-            <div class="order-header">
-              <div>
-                <div class="order-time">${data.waktu ? data.waktu.toDate().toLocaleString('id-ID') : '-'}</div>
-                <div class="order-name">${data.nama}</div>
-              </div>
-              <span class="badge ${data.status}">${data.status.toUpperCase()}</span>
-            </div>
+            <div class="order-header"><div><div class="order-time">${data.waktu ? data.waktu.toDate().toLocaleString('id-ID') : '-'}</div><div class="order-name">${data.nama}</div></div><span class="badge ${data.status}">${data.status.toUpperCase()}</span></div>
             <span class="order-email">${data.email} ${data.ref !== 'Langsung' ? `| Ref: ${data.ref}` : ''}</span>
-            <div class="order-details">
-              <div class="detail-item"><label>Pesanan</label><div class="value">${data.pesanan}</div></div>
-              <div class="detail-item"><label>Total</label><div class="value price-highlight">Rp ${data.harga.toLocaleString('id-ID')}</div></div>
-            </div>
-            <div class="order-actions">
-              ${data.status === 'pending' ? `<button class="btn-sm btn-success" onclick="verifikasi('${id}')">✓ Verifikasi</button>` : ''}
-              <button class="btn-sm btn-danger" onclick="hapus('${id}')">🗑️ Hapus</button>
-            </div>
+            <div class="order-details"><div class="detail-item"><label>Pesanan</label><div class="value">${data.pesanan}</div></div><div class="detail-item"><label>Total</label><div class="value price-highlight">Rp ${data.harga.toLocaleString('id-ID')}</div></div></div>
+            <div class="order-actions">${data.status === 'pending' ? `<button class="btn-sm btn-success" onclick="verifikasi('${id}')">✓ Verifikasi</button>` : ''}<button class="btn-sm btn-danger" onclick="hapus('${id}')">🗑️ Hapus</button></div>
           </div>`;
       });
       
-      document.getElementById('statOmzet').innerText = "Rp " + omzet.toLocaleString('id-ID'); 
-      document.getElementById('statSukses').innerText = sukses; 
-      document.getElementById('statPending').innerText = pending;
-      
-      chartLabels = Object.keys(chartData).reverse(); 
-      const chartValues = chartLabels.map(l => chartData[l]);
-      
-      if(salesChartInstance) salesChartInstance.destroy(); 
-      const ctx = document.getElementById('salesChart').getContext('2d');
-      salesChartInstance = new Chart(ctx, { 
-        type: 'line', 
-        data: { 
-          labels: chartLabels, 
-          datasets: [{ label: 'Omzet (Rp)', data: chartValues, borderColor: '#ff6b81', backgroundColor: 'rgba(255, 107, 129, 0.1)', borderWidth: 2, fill: true, tension: 0.4 }] 
-        }, 
-        options: { responsive: true, plugins: { legend: { display: false } } } 
-      });
-      
-      // AI PREDICTION (Simulasi)
-      if(allOrders.length > 5) {
-        document.getElementById('aiPrediction').style.display = 'block';
-        document.getElementById('aiPrediction').innerText = `🤖 AI Prediksi: Berdasarkan data, pesanan tertinggi terjadi di hari ${chartLabels[0]}. Siapkan stok ekstra besok!`;
-      }
+      document.getElementById('statOmzet').innerText = "Rp " + omzet.toLocaleString('id-ID'); document.getElementById('statSukses').innerText = sukses; document.getElementById('statPending').innerText = pending;
+      chartLabels = Object.keys(chartData).reverse(); const chartValues = chartLabels.map(l => chartData[l]);
+      if(salesChartInstance) salesChartInstance.destroy(); const ctx = document.getElementById('salesChart').getContext('2d');
+      salesChartInstance = new Chart(ctx, { type: 'line', data: { labels: chartLabels, datasets: [{ label: 'Omzet (Rp)', data: chartValues, borderColor: '#ff6b81', backgroundColor: 'rgba(255, 107, 129, 0.1)', borderWidth: 2, fill: true, tension: 0.4 }] }, options: { responsive: true, plugins: { legend: { display: false } } } });
     });
     
     onSnapshot(collection(db, "resellers"), (snapshot) => {
-      const tbody = document.getElementById('tableReseller'); 
-      tbody.innerHTML = "";
-      if(snapshot.empty) { 
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Belum ada reseller.</td></tr>`; 
-        return; 
-      }
-      snapshot.forEach(docSnap => { 
-        const d = docSnap.data(); 
-        tbody.innerHTML += `<tr><td>${d.email}</td><td>${d.klik || 0}</td><td>${d.closing || 0}</td><td style="color:#2ed573; font-weight:bold;">Rp ${(d.komisi || 0).toLocaleString('id-ID')}</td></tr>`; 
-      });
+      const tbody = document.getElementById('tableReseller'); tbody.innerHTML = "";
+      if(snapshot.empty) { tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Belum ada reseller.</td></tr>`; return; }
+      snapshot.forEach(docSnap => { const d = docSnap.data(); tbody.innerHTML += `<tr><td>${d.email}</td><td>${d.klik || 0}</td><td>${d.closing || 0}</td><td style="color:#2ed573; font-weight:bold;">Rp ${(d.komisi || 0).toLocaleString('id-ID')}</td></tr>`; });
     });
   }
 
   function loadPromos() {
     onSnapshot(collection(db, "promos"), (snapshot) => {
-      const tbody = document.getElementById('tablePromo'); 
-      tbody.innerHTML = "";
-      if(snapshot.empty) { 
-        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;">Belum ada promo.</td></tr>`; 
-        return; 
-      }
-      snapshot.forEach(docSnap => { 
-        const d = docSnap.data(); 
-        tbody.innerHTML += `<tr><td><b>${d.code}</b></td><td>${d.discount}%</td><td><button class="btn-sm btn-danger" onclick="hapusPromo('${docSnap.id}')">Hapus</button></td></tr>`; 
-      });
+      const tbody = document.getElementById('tablePromo'); tbody.innerHTML = "";
+      if(snapshot.empty) { tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;">Belum ada promo.</td></tr>`; return; }
+      snapshot.forEach(docSnap => { const d = docSnap.data(); tbody.innerHTML += `<tr><td><b>${d.code}</b></td><td>${d.discount}%</td><td><button class="btn-sm btn-danger" onclick="hapusPromo('${docSnap.id}')">Hapus</button></td></tr>`; });
     });
   }
 
   async function loadConfig() {
     const snap = await getDoc(doc(db, "config", "system"));
-    if(snap.exists()) { 
-      document.getElementById('systemStatus').value = snap.data().status; 
-    }
+    if(snap.exists()) { document.getElementById('systemStatus').value = snap.data().status; }
   }
-  
   window.updateConfig = async function() {
     const status = document.getElementById('systemStatus').value;
     await setDoc(doc(db, "config", "system"), { status: status });
@@ -321,30 +174,16 @@
   }
 
   window.tambahPromo = async function() {
-    const code = document.getElementById('newPromoCode').value.toUpperCase(); 
-    const disc = parseInt(document.getElementById('newPromoDisc').value);
+    const code = document.getElementById('newPromoCode').value.toUpperCase(); const disc = parseInt(document.getElementById('newPromoDisc').value);
     if(!code || !disc) return alert("Isi kode dan diskon!");
-    try { 
-      await setDoc(doc(db, "promos", code), { code: code, discount: disc }); 
-      alert("Promo ditambahkan!"); 
-      document.getElementById('newPromoCode').value = "";
-      document.getElementById('newPromoDisc').value = "";
-    } catch(e) { alert(e.message); }
+    try { await setDoc(doc(db, "promos", code), { code: code, discount: disc }); alert("Promo ditambahkan!"); document.getElementById('newPromoCode').value = ""; document.getElementById('newPromoDisc').value = ""; } catch(e) { alert(e.message); }
   }
-  
   window.hapusPromo = async function(id) { if(confirm("Hapus promo ini?")) { await deleteDoc(doc(db, "promos", id)); } }
   window.verifikasi = async function(id) { if(confirm("Verifikasi pembayaran ini?")) { await updateDoc(doc(db, "pesanan", id), { status: "sukses" }); } }
   window.hapus = async function(id) { if(confirm("Hapus pesanan ini?")) { await deleteDoc(doc(db, "pesanan", id)); } }
-  
   window.tambahReseller = async function() {
-    const email = document.getElementById('newResellerEmail').value; 
-    if(!email) return alert("Email wajib diisi!");
-    try { 
-      const userCred = await createUserWithEmailAndPassword(auth, email, "reseller123"); 
-      await setDoc(doc(db, "resellers", userCred.user.uid), { email: email, klik: 0, closing: 0, komisi: 0, waktuDibuat: new Date() }); 
-      alert("Reseller dibuat! Pass: reseller123"); 
-      document.getElementById('newResellerEmail').value = "";
-    } catch(e) { alert("Gagal: " + e.message); }
+    const email = document.getElementById('newResellerEmail').value; if(!email) return alert("Email wajib diisi!");
+    try { const userCred = await createUserWithEmailAndPassword(auth, email, "reseller123"); await setDoc(doc(db, "resellers", userCred.user.uid), { email: email, klik: 0, closing: 0, komisi: 0, waktuDibuat: new Date() }); alert("Reseller dibuat!"); } catch(e) { alert("Gagal: " + e.message); }
   }
 </script>
 </body>
