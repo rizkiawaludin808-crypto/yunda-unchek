@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>YUNDA UNCHEK — Premium</title>
+<title>YUNDA UNCHEK</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -16,16 +16,14 @@
   body::before { content: ''; position: absolute; inset: 0; background-image: url('background.jpg'); background-size: cover; background-position: center; opacity: 0.6; z-index: -2; }
   body::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,10,12,0.5), rgba(10,10,12,0.9)); z-index: -1; }
 
-  /* Fake Order Toast */
   .fake-toast {
     position: fixed; bottom: 80px; left: 16px; background: rgba(20,20,25,0.95); backdrop-filter: blur(10px);
     border: 1px solid var(--border); border-left: 3px solid var(--primary); padding: 10px 14px;
-    border-radius: 8px; font-size: 11px; color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-    z-index: 100; opacity: 0; transform: translateX(-20px); transition: all 0.5s ease; display: flex; align-items: center; gap: 8px;
+    border-radius: 8px; font-size: 11px; color: #fff; z-index: 100; opacity: 0; transform: translateX(-20px); transition: all 0.5s ease;
   }
   .fake-toast.show { opacity: 1; transform: translateX(0); }
 
-  .card { background: var(--card-bg); backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: 20px; padding: 24px 20px; width: 100%; max-width: 360px; box-shadow: 0 16px 32px rgba(0,0,0,0.4); z-index: 1; }
+  .card { background: var(--card-bg); backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: 20px; padding: 24px 20px; width: 100%; max-width: 360px; z-index: 1; }
   .header { text-align: center; margin-bottom: 20px; }
   h1 { font-size: 20px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px; }
   h1 span { color: var(--primary); }
@@ -34,24 +32,21 @@
   .status-bar .dot { width: 6px; height: 6px; background: var(--success); border-radius: 50%; display: inline-block; margin-right: 6px; }
 
   .form-group { margin-bottom: 14px; }
-  label { display: block; font-size: 11px; font-weight: 500; color: var(--text-muted); margin-bottom: 6px; }
+  label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 6px; }
   input, select { width: 100%; background: rgba(0,0,0,0.5); border: 1px solid var(--border); color: var(--text-main); padding: 10px 12px; border-radius: 10px; font-size: 13px; }
   input:focus, select:focus { outline: none; border-color: var(--primary); background: rgba(0,0,0,0.7); }
-  input[readonly] { color: var(--primary); font-weight: 700; font-size: 15px; border-color: rgba(229, 184, 127, 0.3); }
+  input[readonly] { color: var(--primary); font-weight: 700; font-size: 15px; }
 
-  .btn-primary { width: 100%; background: var(--primary); color: #000; font-weight: 700; font-size: 14px; padding: 12px; border: none; border-radius: 10px; cursor: pointer; transition: 0.2s; margin-top: 8px; }
-  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+  .btn-primary { width: 100%; background: var(--primary); color: #000; font-weight: 700; font-size: 14px; padding: 12px; border: none; border-radius: 10px; cursor: pointer; margin-top: 8px; }
   .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
-  
-  .actions-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 16px; }
-  .btn-secondary { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text-main); padding: 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; }
-  .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+  .btn-secondary { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text-main); padding: 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; width: 100%; margin-bottom: 12px; }
 
-  #qrisArea { display: none; text-align: center; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+  #qrisArea { display: none; text-align: center; margin-top: 16px; border-top: 1px solid var(--border); padding-top: 16px; }
   .total-box { background: rgba(0,0,0,0.5); border: 1px dashed var(--primary); padding: 12px; border-radius: 10px; margin-bottom: 16px; cursor: pointer; }
   .total-val { font-size: 20px; font-weight: 700; color: var(--primary); }
   .qr-image { width: 100%; max-width: 150px; border-radius: 8px; margin: 10px 0; background: #fff; padding: 6px; }
-  .wa-float { position: fixed; bottom: 16px; right: 16px; width: 48px; height: 48px; background: #25D366; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; font-size: 24px; text-decoration: none; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4); z-index: 99; }
+  
+  .wa-float { position: fixed; bottom: 16px; right: 16px; width: 48px; height: 48px; background: #25D366; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; font-size: 24px; text-decoration: none; z-index: 99; }
 </style>
 </head>
 <body>
@@ -73,21 +68,17 @@
     <div class="form-group"><label>Kode Promo (Opsional)</label><input type="text" id="promoCode" placeholder="Kode" oninput="applyPromo()" style="text-transform: uppercase;"></div>
     <div class="form-group"><label>Total Pembayaran</label><input type="number" id="orderPrice" readonly></div>
     
-    <div class="actions-grid">
-      <button class="btn-secondary" onclick="openSpin()">🎲 Spin Diskon</button>
-    </div>
-    
+    <button class="btn-secondary" onclick="openSpin()">🎲 Spin Diskon</button>
     <button class="btn-primary" onclick="buatPesanan()" id="btnPesan">Konfirmasi Pesanan</button>
   </div>
   <div id="qrisArea">
     <h3 style="color:var(--success); margin-bottom: 4px; font-size: 14px;">Pesanan Diterima</h3>
-    <p style="font-size: 10px; color: var(--text-muted); margin-bottom: 12px;">Selesaikan pembayaran.</p>
-    <div class="total-box" onclick="copyTotal()"><div style="font-size: 10px; color: var(--text-muted); margin-bottom: 2px;">Total Tagihan</div><div class="total-val" id="displayTotal">Rp 0</div></div>
+    <div class="total-box" onclick="copyTotal()"><div style="font-size: 10px; color: var(--text-muted);">Total Tagihan</div><div class="total-val" id="displayTotal">Rp 0</div></div>
     <img id="qrisImage" class="qr-image" src="qris.jpg" alt="QRIS">
   </div>
 </div>
 
-<div id="spinModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:100; justify-content:center; align-items:center; backdrop-filter:blur(8px);">
+<div id="spinModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:100; justify-content:center; align-items:center;">
   <div style="background:#141419; padding:32px; border-radius:24px; text-align:center; max-width:300px; border:1px solid var(--border);">
     <h3 style="color:var(--primary); margin-bottom:16px;">Spin & Menangkan</h3>
     <div id="spinResult" style="font-size:32px; margin:24px 0; color:var(--success); font-weight:700;">?</div>
@@ -97,11 +88,13 @@
 </div>
 
 <script type="module">
+  // 1. AUDIO AUTOPLAY
   const music = document.getElementById('bgMusic');
   document.body.addEventListener('click', () => { 
     if (music.paused) { music.play().catch(e => console.log("Autoplay diblokir.")); } 
   }, { once: true });
 
+  // 2. FAKE ORDER
   const names = ["Budi", "Siti", "Andi", "Rina", "Joko", "Dewi", "Agus", "Putri", "Fajar", "Lestari"];
   const cities = ["Jakarta", "Surabaya", "Bandung", "Medan", "Semarang", "Makassar", "Palembang", "Tangerang"];
   const items = ["Uncek Spesial", "Uncek Jumbo", "Uncek Mix"];
@@ -123,6 +116,7 @@
   setInterval(showFakeOrder, 12000); 
   setTimeout(showFakeOrder, 3000); 
 
+  // 3. LOGIKA APLIKASI
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
   import { getFirestore, collection, addDoc, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
   const firebaseConfig = { apiKey: "AIzaSyAbMn1tNPOnEiuv1UCKx-jLmp3khGjPdBQ", authDomain: "yunda-unchek.firebaseapp.com", projectId: "yunda-unchek", storageBucket: "yunda-unchek.firebasestorage.app", messagingSenderId: "553837941733", appId: "1:553837941733:web:cd2bca8e88cfb42922950c" };
