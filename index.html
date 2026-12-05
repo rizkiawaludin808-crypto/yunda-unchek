@@ -16,7 +16,7 @@
   body::before { content: ''; position: absolute; inset: 0; background-image: url('background.jpg'); background-size: cover; background-position: center; opacity: 0.6; z-index: -2; }
   body::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,10,12,0.5), rgba(10,10,12,0.9)); z-index: -1; }
 
-  /* FAKE ORDER NOTIF */
+  /* Fake Order Toast */
   .fake-toast {
     position: fixed; bottom: 80px; left: 16px; background: rgba(20,20,25,0.95); backdrop-filter: blur(10px);
     border: 1px solid var(--border); border-left: 3px solid var(--primary); padding: 10px 14px;
@@ -87,7 +87,6 @@
   </div>
 </div>
 
-<!-- MODAL SPIN -->
 <div id="spinModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:100; justify-content:center; align-items:center; backdrop-filter:blur(8px);">
   <div style="background:#141419; padding:32px; border-radius:24px; text-align:center; max-width:300px; border:1px solid var(--border);">
     <h3 style="color:var(--primary); margin-bottom:16px;">Spin & Menangkan</h3>
@@ -98,13 +97,11 @@
 </div>
 
 <script type="module">
-  // --- AUDIO AUTOPLAY ---
   const music = document.getElementById('bgMusic');
   document.body.addEventListener('click', () => { 
     if (music.paused) { music.play().catch(e => console.log("Autoplay diblokir.")); } 
   }, { once: true });
 
-  // --- FAKE ORDER ---
   const names = ["Budi", "Siti", "Andi", "Rina", "Joko", "Dewi", "Agus", "Putri", "Fajar", "Lestari"];
   const cities = ["Jakarta", "Surabaya", "Bandung", "Medan", "Semarang", "Makassar", "Palembang", "Tangerang"];
   const items = ["Uncek Spesial", "Uncek Jumbo", "Uncek Mix"];
@@ -126,7 +123,6 @@
   setInterval(showFakeOrder, 12000); 
   setTimeout(showFakeOrder, 3000); 
 
-  // --- LOGIKA APLIKASI ---
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
   import { getFirestore, collection, addDoc, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
   const firebaseConfig = { apiKey: "AIzaSyAbMn1tNPOnEiuv1UCKx-jLmp3khGjPdBQ", authDomain: "yunda-unchek.firebaseapp.com", projectId: "yunda-unchek", storageBucket: "yunda-unchek.firebasestorage.app", messagingSenderId: "553837941733", appId: "1:553837941733:web:cd2bca8e88cfb42922950c" };
@@ -181,7 +177,6 @@
 
   window.copyTotal = function() { navigator.clipboard.writeText(document.getElementById('displayTotal').innerText).then(() => alert('Disalin!')); }
   
-  // SPIN DISKON
   window.openSpin = function() { document.getElementById('spinModal').style.display = 'flex'; }
   window.spinDiskon = function() {
     const btn = document.getElementById('btnSpin'); btn.disabled = true;
