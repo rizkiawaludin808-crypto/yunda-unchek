@@ -7,26 +7,53 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-  :root { --bg: #0a0a0c; --card-bg: rgba(20, 20, 25, 0.35); --border: rgba(255, 255, 255, 0.1); --primary: #e5b87f; --text-main: #ffffff; --text-muted: #a1a1aa; --success: #10b981; --danger: #ef4444; }
+  :root { 
+    --bg: #0a0a0c; 
+    --card-bg: rgba(20, 20, 25, 0.35); 
+    --border: rgba(255, 255, 255, 0.1); 
+    --primary: #e5b87f; 
+    --text-main: #ffffff; 
+    --text-muted: #a1a1aa; 
+    --success: #10b981; 
+    --danger: #ef4444; 
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-  body { background: var(--bg); color: var(--text-main); padding: 16px; min-height: 100vh; display: none; position: relative; overflow-x: hidden; }
-  body::before { content: ''; position: absolute; inset: 0; background-image: url('background.jpg'); background-size: cover; background-position: center; opacity: 0.4; z-index: -2; }
-  body::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,10,12,0.6), rgba(10,10,12,0.95)); z-index: -1; }
+  body { 
+    background: var(--bg); color: var(--text-main); padding: 16px; min-height: 100vh; 
+    display: none; position: relative; overflow-x: hidden; 
+  }
+  
+  /* BACKGROUND */
+  body::before { 
+    content: ''; position: absolute; inset: 0; 
+    background-image: url('background.jpg'); background-size: cover; background-position: center; 
+    opacity: 0.4; z-index: -2; 
+  }
+  body::after { 
+    content: ''; position: absolute; inset: 0; 
+    background: linear-gradient(to bottom, rgba(10,10,12,0.6), rgba(10,10,12,0.95)); 
+    z-index: -1; 
+  }
 
   .container { max-width: 1000px; margin: 0 auto; position: relative; z-index: 1; }
   .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px; }
-  h1 { font-weight: 700; font-size: 18px; letter-spacing: 1px; } h1 span { color: var(--primary); }
+  h1 { font-weight: 700; font-size: 18px; letter-spacing: 1px; } 
+  h1 span { color: var(--primary); }
   .logout-btn { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 11px; }
+  
   .menu { display: flex; gap: 12px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; overflow-x: auto; }
   .menu-btn { background: transparent; border: none; color: var(--text-muted); font-weight: 600; font-size: 12px; cursor: pointer; padding: 8px 0; border-bottom: 2px solid transparent; white-space: nowrap; }
   .menu-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
-  .tab-content { display: none; } .tab-content.active { display: block; }
+  
+  .tab-content { display: none; } 
+  .tab-content.active { display: block; }
   
   .dashboard-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 20px; }
   .stat-card { background: var(--card-bg); border: 1px solid var(--border); padding: 16px; border-radius: 12px; backdrop-filter: blur(10px); }
   .stat-card label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; display: block; margin-bottom: 6px; }
   .stat-card .value { font-size: 18px; font-weight: 700; color: var(--text-main); } 
   .stat-card .value.highlight { color: var(--primary); }
+  
   .chart-container { background: var(--card-bg); padding: 16px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 20px; backdrop-filter: blur(10px); }
   
   .order-list { display: grid; gap: 12px; }
@@ -35,10 +62,13 @@
   .order-name { font-size: 14px; font-weight: 600; }
   .order-email { font-size: 11px; color: var(--text-muted); }
   .order-details { display: flex; gap: 16px; margin-top: 8px; font-size: 12px; }
+  
   .badge { padding: 3px 8px; border-radius: 12px; font-size: 9px; font-weight: 700; text-transform: uppercase; }
   .badge.pending { background: rgba(229, 184, 127, 0.1); color: var(--primary); border: 1px solid rgba(229, 184, 127, 0.3); }
   .badge.sukses { background: rgba(16, 185, 129, 0.1); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.3); }
-  .btn-sm { padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; border: none; }
+  .badge.expired { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); }
+  
+  .btn-sm { padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 4px; }
   .btn-success { background: var(--success); color: #fff; }
   .btn-danger { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
   .btn-primary { background: var(--primary); color: #000; border: none; }
@@ -48,12 +78,19 @@
   .form-card button { background: var(--primary); color: #000; padding: 10px 20px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px; }
   
   table { width: 100%; border-collapse: collapse; text-align: left; }
-  th, td { padding: 12px; border-bottom: 1px solid var(--border); font-size: 12px; } th { color: var(--text-muted); font-weight: 500; }
+  th, td { padding: 12px; border-bottom: 1px solid var(--border); font-size: 12px; } 
+  th { color: var(--text-muted); font-weight: 500; }
 </style>
 </head>
 <body>
+<audio id="bgMusic" loop><source src="lagu.mp3" type="audio/mpeg"></audio>
+
 <div class="container">
-  <div class="header"><h1>YUNDA <span>UNCHEK</span> ADMIN</h1><button class="logout-btn" onclick="logout()">Keluar</button></div>
+  <div class="header">
+    <h1>YUNDA <span>UNCHEK</span> ADMIN</h1>
+    <button class="logout-btn" onclick="logout()">Keluar</button>
+  </div>
+  
   <div class="menu">
     <button class="menu-btn active" onclick="showTab('dashboard')">Dashboard</button>
     <button class="menu-btn" onclick="showTab('pesanan')">Pesanan</button>
@@ -101,6 +138,7 @@
   <div id="tab-config" class="tab-content">
     <div class="form-card">
       <h3 style="margin-bottom: 12px; font-size: 14px;">Sistem Status</h3>
+      <p style="color:#aaa; font-size:12px; margin-bottom:12px;">Matikan sistem sementara jika sedang maintenance.</p>
       <select id="systemStatus">
         <option value="online">Online (Buka Order)</option>
         <option value="offline">Offline (Tutup Order)</option>
@@ -111,28 +149,66 @@
 </div>
 
 <script type="module">
+  // AUDIO AUTOPLAY (Global Click)
+  const music = document.getElementById('bgMusic');
+  document.body.addEventListener('click', () => { 
+    if (music.paused) { music.play().catch(e => console.log(e)); } 
+  }, { once: true });
+
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
   import { getAuth, onAuthStateChanged, signOut, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
   import { getFirestore, collection, onSnapshot, doc, updateDoc, deleteDoc, setDoc, query, orderBy, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-  const firebaseConfig = { apiKey: "AIzaSyAbMn1tNPOnEiuv1UCKx-jLmp3khGjPdBQ", authDomain: "yunda-unchek.firebaseapp.com", projectId: "yunda-unchek", storageBucket: "yunda-unchek.firebasestorage.app", messagingSenderId: "553837941733", appId: "1:553837941733:web:cd2bca8e88cfb42922950c" };
-  const app = initializeApp(firebaseConfig); const auth = getAuth(app); const db = getFirestore(app);
+  
+  const firebaseConfig = { 
+    apiKey: "AIzaSyAbMn1tNPOnEiuv1UCKx-jLmp3khGjPdBQ", 
+    authDomain: "yunda-unchek.firebaseapp.com", 
+    projectId: "yunda-unchek", 
+    storageBucket: "yunda-unchek.firebasestorage.app", 
+    messagingSenderId: "553837941733", 
+    appId: "1:553837941733:web:cd2bca8e88cfb42922950c" 
+  };
+  
+  const app = initializeApp(firebaseConfig); 
+  const auth = getAuth(app); 
+  const db = getFirestore(app);
   let salesChartInstance = null; let allOrders = [];
 
-  onAuthStateChanged(auth, (user) => { if (user && user.email === 'admin@yunda.com') { document.body.style.display = 'block'; loadData(); loadPromos(); loadConfig(); } else { window.location.href = 'login.html'; } });
+  onAuthStateChanged(auth, (user) => { 
+    if (user && user.email === 'admin@yunda.com') { 
+      document.body.style.display = 'block'; 
+      loadData(); loadPromos(); loadConfig(); 
+    } else { 
+      window.location.href = 'login.html'; 
+    } 
+  });
+
   window.logout = function() { signOut(auth).then(() => { window.location.href = 'login.html'; }); }
-  window.showTab = function(tabName) { document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active')); document.querySelectorAll('.menu-btn').forEach(el => el.classList.remove('active')); document.getElementById(`tab-${tabName}`).classList.add('active'); event.target.classList.add('active'); }
+  window.showTab = function(tabName) { 
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active')); 
+    document.querySelectorAll('.menu-btn').forEach(el => el.classList.remove('active')); 
+    document.getElementById(`tab-${tabName}`).classList.add('active'); 
+    event.target.classList.add('active'); 
+  }
 
   function loadData() {
     onSnapshot(query(collection(db, "pesanan"), orderBy("waktu", "desc")), (snapshot) => {
       const list = document.getElementById('orderList'); list.innerHTML = ""; allOrders = [];
       let omzet = 0, sukses = 0, pending = 0; let chartLabels = []; let chartData = {};
-      if(snapshot.empty) { list.innerHTML = `<div style="text-align:center; color:#aaa;">Belum ada pesanan.</div>`; return; }
+      
+      if(snapshot.empty) { 
+        list.innerHTML = `<div style="text-align:center; color:#aaa;">Belum ada pesanan.</div>`; 
+        return; 
+      }
       
       snapshot.forEach(docSnap => {
         const data = docSnap.data(); const id = docSnap.id; allOrders.push({id, data});
-        if(data.status === 'sukses') { omzet += data.harga; sukses++; } if(data.status === 'pending') { pending++; }
-        const tgl = data.waktu ? data.waktu.toDate().toLocaleDateString('id-ID') : '-'; chartData[tgl] = (chartData[tgl] || 0) + data.harga;
         
+        if(data.status === 'sukses') { omzet += data.harga; sukses++; } 
+        if(data.status === 'pending') { pending++; }
+        const tgl = data.waktu ? data.waktu.toDate().toLocaleDateString('id-ID') : '-'; 
+        chartData[tgl] = (chartData[tgl] || 0) + data.harga;
+        
+        // Auto Expired
         if(data.status === 'pending' && data.waktu) {
            const diffMins = (new Date() - data.waktu.toDate()) / 60000;
            if(diffMins > 60) { updateDoc(doc(db, "pesanan", id), { status: "expired" }); }
@@ -141,7 +217,10 @@
         list.innerHTML += `
           <div class="order-card">
             <div class="order-header">
-              <div><div class="order-name">${data.nama}</div><div class="order-email">${data.email}</div></div>
+              <div>
+                <div class="order-name">${data.nama}</div>
+                <div class="order-email">${data.email}</div>
+              </div>
               <span class="badge ${data.status}">${data.status}</span>
             </div>
             <div class="order-details">
@@ -156,39 +235,68 @@
           </div>`;
       });
       
-      document.getElementById('statOmzet').innerText = "Rp " + omzet.toLocaleString('id-ID'); document.getElementById('statSukses').innerText = sukses; document.getElementById('statPending').innerText = pending;
-      chartLabels = Object.keys(chartData).reverse(); const chartValues = chartLabels.map(l => chartData[l]);
-      if(salesChartInstance) salesChartInstance.destroy(); const ctx = document.getElementById('salesChart').getContext('2d');
-      salesChartInstance = new Chart(ctx, { type: 'line', data: { labels: chartLabels, datasets: [{ label: 'Omzet', data: chartValues, borderColor: '#e5b87f', backgroundColor: 'rgba(229, 184, 127, 0.1)', borderWidth: 2, fill: true, tension: 0.4 }] }, options: { responsive: true, plugins: { legend: { display: false } } } });
+      document.getElementById('statOmzet').innerText = "Rp " + omzet.toLocaleString('id-ID'); 
+      document.getElementById('statSukses').innerText = sukses; 
+      document.getElementById('statPending').innerText = pending;
+      
+      chartLabels = Object.keys(chartData).reverse(); 
+      const chartValues = chartLabels.map(l => chartData[l]);
+      
+      if(salesChartInstance) salesChartInstance.destroy(); 
+      const ctx = document.getElementById('salesChart').getContext('2d');
+      salesChartInstance = new Chart(ctx, { 
+        type: 'line', 
+        data: { 
+          labels: chartLabels, 
+          datasets: [{ label: 'Omzet', data: chartValues, borderColor: '#e5b87f', backgroundColor: 'rgba(229, 184, 127, 0.1)', borderWidth: 2, fill: true, tension: 0.4 }] 
+        }, 
+        options: { responsive: true, plugins: { legend: { display: false } } } 
+      });
     });
     
     onSnapshot(collection(db, "resellers"), (snapshot) => {
       const tbody = document.getElementById('tableReseller'); tbody.innerHTML = "";
-      if(snapshot.empty) { tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Belum ada reseller.</td></tr>`; return; }
-      snapshot.forEach(docSnap => { const d = docSnap.data(); tbody.innerHTML += `<tr><td>${d.email}</td><td>${d.klik || 0}</td><td>${d.closing || 0}</td><td style="color:var(--primary); font-weight:bold;">Rp ${(d.komisi || 0).toLocaleString('id-ID')}</td></tr>`; });
+      if(snapshot.empty) { 
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Belum ada reseller.</td></tr>`; 
+        return; 
+      }
+      snapshot.forEach(docSnap => { 
+        const d = docSnap.data(); 
+        tbody.innerHTML += `<tr><td>${d.email}</td><td>${d.klik || 0}</td><td>${d.closing || 0}</td><td style="color:var(--primary); font-weight:bold;">Rp ${(d.komisi || 0).toLocaleString('id-ID')}</td></tr>`; 
+      });
     });
   }
 
-  // FITUR BARU: Copy Teks Otomatis
+  // FITUR COPY TEKS OTOMATIS
   window.copyTeksOrder = function(nama, pesanan, email, harga) {
     const teks = `Halo ${nama},\n\nTerima kasih sudah order di YUNDA UNCHEK!\n\nDetail Pesanan:\n- Pesanan: ${pesanan}\n- Total: Rp ${harga.toLocaleString('id-ID')}\n- Email: ${email}\n\nPesanan akan segera kami proses. Mohon tunggu ya!`;
     navigator.clipboard.writeText(teks).then(() => alert("Teks pesanan berhasil disalin! Tinggal paste ke Gmail/WA."));
   }
 
-  // FIX VERIFIKASI
   window.verifikasi = async function(id) { 
     if(confirm("Verifikasi pembayaran ini?")) { 
-      try { await updateDoc(doc(db, "pesanan", id), { status: "sukses" }); alert("Pesanan berhasil diverifikasi!"); } catch(e) { alert("Gagal verifikasi: " + e.message); }
+      try { 
+        await updateDoc(doc(db, "pesanan", id), { status: "sukses" }); 
+        alert("Pesanan berhasil diverifikasi!"); 
+      } catch(e) { 
+        alert("Gagal verifikasi: " + e.message); 
+      }
     } 
   }
+  
   window.hapus = async function(id) { if(confirm("Hapus pesanan ini?")) { await deleteDoc(doc(db, "pesanan", id)); } }
   
-  // Fungsi Lainnya
   function loadPromos() {
     onSnapshot(collection(db, "promos"), (snapshot) => {
       const tbody = document.getElementById('tablePromo'); tbody.innerHTML = "";
-      if(snapshot.empty) { tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;">Belum ada promo.</td></tr>`; return; }
-      snapshot.forEach(docSnap => { const d = docSnap.data(); tbody.innerHTML += `<tr><td><b>${d.code}</b></td><td>${d.discount}%</td><td><button class="btn-sm btn-danger" onclick="hapusPromo('${docSnap.id}')">Hapus</button></td></tr>`; });
+      if(snapshot.empty) { 
+        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;">Belum ada promo.</td></tr>`; 
+        return; 
+      }
+      snapshot.forEach(docSnap => { 
+        const d = docSnap.data(); 
+        tbody.innerHTML += `<tr><td><b>${d.code}</b></td><td>${d.discount}%</td><td><button class="btn-sm btn-danger" onclick="hapusPromo('${docSnap.id}')">Hapus</button></td></tr>`; 
+      });
     });
   }
 
@@ -196,20 +304,35 @@
     const snap = await getDoc(doc(db, "config", "system"));
     if(snap.exists()) { document.getElementById('systemStatus').value = snap.data().status; }
   }
+  
   window.updateConfig = async function() {
     const status = document.getElementById('systemStatus').value;
     await setDoc(doc(db, "config", "system"), { status: status });
     alert("Sistem diupdate: " + status);
   }
+  
   window.tambahPromo = async function() {
-    const code = document.getElementById('newPromoCode').value.toUpperCase(); const disc = parseInt(document.getElementById('newPromoDisc').value);
+    const code = document.getElementById('newPromoCode').value.toUpperCase(); 
+    const disc = parseInt(document.getElementById('newPromoDisc').value);
     if(!code || !disc) return alert("Isi kode dan diskon!");
-    try { await setDoc(doc(db, "promos", code), { code: code, discount: disc }); alert("Promo ditambahkan!"); document.getElementById('newPromoCode').value = ""; document.getElementById('newPromoDisc').value = ""; } catch(e) { alert(e.message); }
+    try { 
+      await setDoc(doc(db, "promos", code), { code: code, discount: disc }); 
+      alert("Promo ditambahkan!"); 
+      document.getElementById('newPromoCode').value = ""; 
+      document.getElementById('newPromoDisc').value = ""; 
+    } catch(e) { alert(e.message); }
   }
+  
   window.hapusPromo = async function(id) { if(confirm("Hapus promo ini?")) { await deleteDoc(doc(db, "promos", id)); } }
+  
   window.tambahReseller = async function() {
-    const email = document.getElementById('newResellerEmail').value; if(!email) return alert("Email wajib diisi!");
-    try { const userCred = await createUserWithEmailAndPassword(auth, email, "reseller123"); await setDoc(doc(db, "resellers", userCred.user.uid), { email: email, klik: 0, closing: 0, komisi: 0, waktuDibuat: new Date() }); alert("Reseller dibuat!"); } catch(e) { alert("Gagal: " + e.message); }
+    const email = document.getElementById('newResellerEmail').value; 
+    if(!email) return alert("Email wajib diisi!");
+    try { 
+      const userCred = await createUserWithEmailAndPassword(auth, email, "reseller123"); 
+      await setDoc(doc(db, "resellers", userCred.user.uid), { email: email, klik: 0, closing: 0, komisi: 0, waktuDibuat: new Date() }); 
+      alert("Reseller dibuat!"); 
+    } catch(e) { alert("Gagal: " + e.message); }
   }
 </script>
 </body>
