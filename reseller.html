@@ -37,6 +37,8 @@
 </style>
 </head>
 <body>
+<audio id="bgMusic" loop><source src="lagu.mp3" type="audio/mpeg"></audio>
+
 <div class="container">
   <div class="header"><h1>YUNDA <span>UNCHEK</span> RESELLER</h1><button class="logout-btn" onclick="logout()">Keluar</button></div>
 
@@ -61,6 +63,12 @@
 </div>
 
 <script type="module">
+  // AUDIO AUTOPLAY (Global Click)
+  const music = document.getElementById('bgMusic');
+  document.body.addEventListener('click', () => { 
+    if (music.paused) { music.play().catch(e => console.log(e)); } 
+  }, { once: true });
+
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
   import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
   import { getFirestore, collection, onSnapshot, doc, getDoc, query, where, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
@@ -77,7 +85,6 @@
       const resellerRef = doc(db, "resellers", user.uid); const docSnap = await getDoc(resellerRef);
       if (docSnap.exists()) { const data = docSnap.data(); document.getElementById('totalKlik').innerText = data.klik || 0; document.getElementById('totalKomisi').innerText = "Rp " + (data.komisi || 0).toLocaleString('id-ID'); }
 
-      // Load Orderan Berdasarkan Ref ID (Read Only)
       onSnapshot(query(collection(db, "pesanan"), where("ref", "==", user.uid), orderBy("waktu", "desc")), (snapshot) => {
         const list = document.getElementById('resellerOrderList'); list.innerHTML = "";
         if(snapshot.empty) { list.innerHTML = `<div style="text-align:center; color:#aaa;">Belum ada pesanan dari link Anda.</div>`; return; }
