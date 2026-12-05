@@ -43,7 +43,7 @@
 </style>
 </head>
 <body>
-<audio id="bgMusic" loop><source src="lagu1.mp3" type="audio/mpeg"></audio>
+<audio id="bgMusic" loop><source src="lagu.mp3" type="audio/mpeg"></audio>
 <a href="#" id="btnWA" target="_blank" class="wa-float">💬</a>
 
 <div class="card">
@@ -80,13 +80,11 @@
 </div>
 
 <script type="module">
-  // 1. AUDIO AUTOPLAY PAKSA
   const music = document.getElementById('bgMusic');
   document.body.addEventListener('click', () => { 
     if (music.paused) { music.play().catch(e => console.log("Autoplay diblokir.")); } 
   }, { once: true });
 
-  // 2. LOGIKA APLIKASI
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
   import { getFirestore, collection, addDoc, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
   const firebaseConfig = { apiKey: "AIzaSyAbMn1tNPOnEiuv1UCKx-jLmp3khGjPdBQ", authDomain: "yunda-unchek.firebaseapp.com", projectId: "yunda-unchek", storageBucket: "yunda-unchek.firebasestorage.app", messagingSenderId: "553837941733", appId: "1:553837941733:web:cd2bca8e88cfb42922950c" };
