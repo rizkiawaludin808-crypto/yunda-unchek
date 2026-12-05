@@ -41,6 +41,7 @@
   .btn-sm { padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; border: none; }
   .btn-success { background: var(--success); color: #fff; }
   .btn-danger { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
+  .btn-primary { background: var(--primary); color: #000; border: none; }
   
   .form-card { background: var(--card-bg); padding: 20px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 16px; backdrop-filter: blur(10px); }
   .form-card input, .form-card select { width: 100%; padding: 10px; margin-bottom: 10px; background: rgba(0,0,0,0.4); border: 1px solid var(--border); color: #fff; border-radius: 8px; font-size: 12px; }
@@ -51,8 +52,6 @@
 </style>
 </head>
 <body>
-<audio id="bgMusic" loop><source src="lagu.mp3" type="audio/mpeg"></audio>
-
 <div class="container">
   <div class="header"><h1>YUNDA <span>UNCHEK</span> ADMIN</h1><button class="logout-btn" onclick="logout()">Keluar</button></div>
   <div class="menu">
@@ -112,9 +111,6 @@
 </div>
 
 <script type="module">
-  const music = document.getElementById('bgMusic');
-  document.body.addEventListener('click', () => { if (music.paused) { music.play().catch(e => console.log(e)); } }, { once: true });
-
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
   import { getAuth, onAuthStateChanged, signOut, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
   import { getFirestore, collection, onSnapshot, doc, updateDoc, deleteDoc, setDoc, query, orderBy, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
@@ -153,6 +149,7 @@
               <div><span style="color:var(--text-muted)">Total:</span> <b>Rp ${data.harga.toLocaleString('id-ID')}</b></div>
             </div>
             <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+              <button class="btn-sm btn-primary" onclick="copyTeksOrder('${data.nama}', '${data.pesanan}', '${data.email}', ${data.harga})">✉️ Copy Teks</button>
               ${data.status === 'pending' ? `<button class="btn-sm btn-success" onclick="verifikasi('${id}')">Verifikasi</button>` : ''}
               <button class="btn-sm btn-danger" onclick="hapus('${id}')">Hapus</button>
             </div>
@@ -172,18 +169,18 @@
     });
   }
 
-  // FIX VERIFIKASI: Pastikan ID yang dikirim bener dan update status
+  // FITUR BARU: Copy Teks Otomatis
+  window.copyTeksOrder = function(nama, pesanan, email, harga) {
+    const teks = `Halo ${nama},\n\nTerima kasih sudah order di YUNDA UNCHEK!\n\nDetail Pesanan:\n- Pesanan: ${pesanan}\n- Total: Rp ${harga.toLocaleString('id-ID')}\n- Email: ${email}\n\nPesanan akan segera kami proses. Mohon tunggu ya!`;
+    navigator.clipboard.writeText(teks).then(() => alert("Teks pesanan berhasil disalin! Tinggal paste ke Gmail/WA."));
+  }
+
+  // FIX VERIFIKASI
   window.verifikasi = async function(id) { 
     if(confirm("Verifikasi pembayaran ini?")) { 
-      try {
-        await updateDoc(doc(db, "pesanan", id), { status: "sukses" });
-        alert("Pesanan berhasil diverifikasi!");
-      } catch(e) {
-        alert("Gagal verifikasi: " + e.message);
-      }
+      try { await updateDoc(doc(db, "pesanan", id), { status: "sukses" }); alert("Pesanan berhasil diverifikasi!"); } catch(e) { alert("Gagal verifikasi: " + e.message); }
     } 
   }
-  
   window.hapus = async function(id) { if(confirm("Hapus pesanan ini?")) { await deleteDoc(doc(db, "pesanan", id)); } }
   
   // Fungsi Lainnya
