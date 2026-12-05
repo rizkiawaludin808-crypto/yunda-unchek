@@ -13,87 +13,48 @@
     --text-main: #f1f2f6; --text-muted: #c8a2c8; --success: #2ed573; --danger: #ff4757; --wa: #25D366;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
-  body {
-    background: var(--bg-grad); color: var(--text-main); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; position: relative; overflow: hidden;
-  }
+  body { background: var(--bg-grad); color: var(--text-main); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; position: relative; overflow: hidden; }
   
   #bg-video { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: -2; opacity: 0.4; }
   .video-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(26, 11, 46, 0.7) 0%, rgba(15, 12, 41, 0.8) 100%); z-index: -1; }
 
-  /* TOMBOL MUSIK */
-  .music-btn {
-    position: fixed; bottom: 20px; left: 20px; background: rgba(255,255,255,0.1); border: 1px solid var(--border); color: white;
-    width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center;
-    font-size: 24px; cursor: pointer; z-index: 99; transition: 0.3s; backdrop-filter: blur(5px);
-  }
-  .music-btn:hover { background: var(--primary); }
+  .music-btn { position: fixed; bottom: 20px; left: 20px; background: rgba(255,255,255,0.1); border: 1px solid var(--border); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 24px; cursor: pointer; z-index: 99; transition: 0.3s; backdrop-filter: blur(5px); }
+  .btn-wa-float { position: fixed; bottom: 20px; right: 20px; background: var(--wa); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 32px; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); text-decoration: none; z-index: 99; }
 
-  .btn-wa-float {
-    position: fixed; bottom: 20px; right: 20px; background: var(--wa); color: white;
-    width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center;
-    font-size: 32px; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); text-decoration: none; z-index: 99; transition: transform 0.2s;
-  }
-  .btn-wa-float:hover { transform: scale(1.1) rotate(10deg); }
-
-  .card {
-    background: var(--card-bg); backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: 30px; padding: 40px; width: 100%; max-width: 460px; box-shadow: 0 0 40px var(--primary-glow); z-index: 1; position: relative; animation: fadeIn 1s ease-out;
-  }
-  @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+  .card { background: var(--card-bg); backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: 30px; padding: 40px; width: 100%; max-width: 460px; box-shadow: 0 0 40px var(--primary-glow); z-index: 1; position: relative; }
   h2 { font-weight: 700; font-size: 28px; text-align: center; margin-bottom: 8px; color: var(--primary); text-shadow: 0 0 15px var(--primary-glow); }
   .subtitle { text-align: center; font-size: 13px; color: var(--text-muted); margin-bottom: 20px; font-style: italic; }
-  
-  .flash-sale-banner { background: linear-gradient(90deg, #ff4757, #ff6b81); color: #fff; text-align: center; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 14px; margin-bottom: 20px; box-shadow: 0 0 15px rgba(255, 71, 87, 0.5); display: none; }
+  .flash-sale-banner { background: linear-gradient(90deg, #ff4757, #ff6b81); color: #fff; text-align: center; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 14px; margin-bottom: 20px; display: none; }
   .admin-online { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 12px; color: var(--success); margin-bottom: 20px; background: rgba(46, 213, 115, 0.1); padding: 5px 15px; border-radius: 20px; display: inline-block; margin-left: 50%; transform: translateX(-50%); }
   .dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; display: inline-block; animation: pulse 1.5s infinite; }
   @keyframes pulse { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 213, 115, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(46, 213, 115, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 213, 115, 0); } }
-
   label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; display: block; font-weight: 500; }
-  input, select {
-    width: 100%; padding: 14px 18px; margin-bottom: 20px; background: rgba(0,0,0,0.4); color: var(--text-main); border: 1px solid var(--border); border-radius: 12px; font-size: 15px; transition: 0.3s;
-  }
-  input:focus, select:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 15px var(--primary-glow); background: rgba(0,0,0,0.6); }
-  
-  .btn-main { width: 100%; padding: 16px; background: linear-gradient(45deg, #ff6b81, #ff4757); color: #fff; font-weight: 700; font-size: 16px; border: none; border-radius: 12px; cursor: pointer; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; }
-  .btn-main:hover { transform: translateY(-3px); box-shadow: 0 10px 20px var(--primary-glow); }
-  .btn-main:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-
+  input, select { width: 100%; padding: 14px 18px; margin-bottom: 20px; background: rgba(0,0,0,0.4); color: var(--text-main); border: 1px solid var(--border); border-radius: 12px; font-size: 15px; }
+  .btn-main { width: 100%; padding: 16px; background: linear-gradient(45deg, #ff6b81, #ff4757); color: #fff; font-weight: 700; font-size: 16px; border: none; border-radius: 12px; cursor: pointer; }
+  .btn-main:disabled { opacity: 0.5; cursor: not-allowed; }
   .fitur-baris { display: flex; gap: 10px; margin-bottom: 20px; }
-  .btn-sekunder { flex: 1; padding: 12px; background: rgba(255,255,255,0.1); border: 1px solid var(--border); color: var(--text-main); border-radius: 12px; cursor: pointer; transition: 0.3s; font-size: 13px; font-weight: 600; }
-  .btn-sekunder:hover { background: rgba(255,255,255,0.2); }
-
-  #qrisArea { display: none; text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px dashed var(--border); animation: slideUp 0.5s ease-out; }
-  @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .btn-sekunder { flex: 1; padding: 12px; background: rgba(255,255,255,0.1); border: 1px solid var(--border); color: var(--text-main); border-radius: 12px; cursor: pointer; font-size: 13px; font-weight: 600; }
+  
+  #qrisArea { display: none; text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px dashed var(--border); }
   .success-msg { background: rgba(46, 213, 115, 0.1); border: 1px solid var(--success); padding: 15px; border-radius: 12px; margin-bottom: 20px; }
-  .success-msg h3 { color: var(--success); font-size: 18px; margin-bottom: 5px; }
   .total-box { background: rgba(0,0,0,0.3); border: 1px dashed var(--primary); padding: 15px; border-radius: 12px; margin-bottom: 15px; cursor: pointer; }
-  .total-label { font-size: 12px; color: var(--text-muted); }
   .total-val { font-size: 26px; font-weight: 700; color: var(--primary); }
   .qr-wrap { background: #fff; padding: 12px; border-radius: 12px; display: inline-block; margin: 10px 0; }
   #qrisImage { width: 100%; max-width: 200px; display: block; }
 </style>
 </head>
 <body>
-
-<!-- AUDIO & VIDEO BACKGROUND -->
-<audio id="bgMusic" loop>
-  <source src="lagu.mp3" type="audio/mpeg"> <!-- GANTI LAGU DI GITHUB -->
-</audio>
-<video autoplay loop muted playsinline id="bg-video">
-  <source src="background.mp4" type="video/mp4">
-</video>
+<audio id="bgMusic" loop><source src="lagu.mp3" type="audio/mpeg"></audio>
+<video autoplay loop muted playsinline id="bg-video"><source src="background.mp4" type="video/mp4"></video>
 <div class="video-overlay"></div>
 
-<!-- Tombol Kontrol Musik -->
-<button class="music-btn" id="musicToggle" onclick="toggleMusic()">🔇</button>
-
+<button class="music-btn" id="musicToggle">🔇</button>
 <a href="#" id="btnWA" target="_blank" class="btn-wa-float">💬</a>
 
 <div class="card">
   <h2>YUNDA UNCHEK</h2>
   <p class="subtitle">Premium Experience, Elegant Taste</p>
-  
   <div class="flash-sale-banner" id="flashSaleBanner">🔥 FLASH SALE! Sisa waktu: <span id="flashTimer">00:00</span></div>
-  
   <div class="admin-online"><div class="dot"></div> Admin Online - Fast Respon</div>
 
   <div id="formArea">
@@ -102,51 +63,36 @@
     <label>Email</label>
     <input type="email" id="buyerEmail" placeholder="email@anda.com" required>
     <label>Pilihan Menu</label>
-    <select id="orderItem">
-      <option value="Uncek Spesial">Uncek Spesial (Rp 25.000)</option>
-      <option value="Uncek Jumbo">Uncek Jumbo (Rp 40.000)</option>
-      <option value="Uncek Mix">Uncek Mix (Rp 30.000)</option>
-    </select>
+    <select id="orderItem"><option value="Uncek Spesial">Uncek Spesial (Rp 25.000)</option><option value="Uncek Jumbo">Uncek Jumbo (Rp 40.000)</option><option value="Uncek Mix">Uncek Mix (Rp 30.000)</option></select>
     <label>Jumlah Porsi</label>
     <input type="number" id="orderQty" value="1" min="1" oninput="updatePrice()">
     <label>Kode Promo</label>
     <input type="text" id="promoCode" placeholder="Masukkan kode promo" oninput="applyPromo()" style="text-transform: uppercase;">
     <label>Total Harga</label>
     <input type="number" id="orderPrice" placeholder="Otomatis..." readonly style="color:var(--primary); font-weight:bold; font-size:20px;">
-    
     <div class="fitur-baris">
       <button class="btn-sekunder" onclick="openSpin()">🎲 Spin Diskon</button>
       <button class="btn-sekunder" onclick="openTrack()">🔍 Lacak Pesanan</button>
     </div>
-
     <button class="btn-main" onclick="buatPesanan()" id="btnPesan">Buat Pesanan</button>
   </div>
 
   <div id="qrisArea">
-    <div class="success-msg">
-      <h3>🎉 Pesanan Berhasil!</h3>
-      <p>Terima kasih, <b id="konfirmasiNama">Pembeli</b>. Pesanan diproses setelah verifikasi.</p>
-    </div>
-    <div class="total-box" onclick="copyTotal()">
-      <div class="total-label">Total Tagihan (Klik untuk salin)</div>
-      <div class="total-val" id="displayTotal">Rp 0</div>
-    </div>
+    <div class="success-msg"><h3>🎉 Pesanan Berhasil!</h3><p>Terima kasih, <b id="konfirmasiNama">Pembeli</b>. Pesanan diproses setelah verifikasi.</p></div>
+    <div class="total-box" onclick="copyTotal()"><div style="font-size:12px; color:var(--text-muted);">Total Tagihan (Klik salin)</div><div class="total-val" id="displayTotal">Rp 0</div></div>
     <div class="qr-wrap"><img id="qrisImage" src="qris.jpg" alt="QRIS"></div>
-    <p style="font-size:11px; color:var(--text-muted);">*Nominal wajib sesuai tagihan.</p>
   </div>
 </div>
 
-<!-- Modal Spin Diskon -->
 <div id="spinModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:100; justify-content:center; align-items:center; backdrop-filter:blur(5px);">
   <div style="background:#1e1e2f; padding:30px; border-radius:20px; text-align:center; max-width:300px;">
-    <h3 style="color:var(--primary); margin-bottom:10px;">Spin & Menangkan Diskon!</h3>
+    <h3 style="color:var(--primary); margin-bottom:10px;">Spin Diskon</h3>
     <div id="spinResult" style="font-size:30px; margin:20px 0; color:var(--success); font-weight:bold;">?</div>
     <button class="btn-main" onclick="spinDiskon()" id="btnSpin" style="margin-bottom:10px;">Putar!</button>
     <button class="btn-sekunder" onclick="document.getElementById('spinModal').style.display='none'" style="width:100%;">Tutup</button>
   </div>
 </div>
 
-<!-- Modal Tracking -->
 <div id="trackModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:100; justify-content:center; align-items:center; backdrop-filter:blur(5px);">
   <div style="background:#1e1e2f; padding:30px; border-radius:20px; text-align:center; max-width:300px; width:90%;">
     <h3 style="color:var(--primary); margin-bottom:10px;">Lacak Pesanan</h3>
@@ -158,25 +104,19 @@
 </div>
 
 <script type="module">
-  // LOGIKA MUSIK
+  // TRICK AUTOPLAY: Begitu user klik di mana aja, lagu muter
   const music = document.getElementById('bgMusic');
-  const musicBtn = document.getElementById('musicToggle');
-  let isPlaying = false;
-
-  window.toggleMusic = function() {
+  document.body.addEventListener('click', () => {
     if (music.paused) {
-      music.play().then(() => {
-        musicBtn.innerText = "🔊";
-        isPlaying = true;
-      }).catch(e => alert("Gagal memutar musik. Pastikan file lagu.mp3 ada di GitHub."));
-    } else {
-      music.pause();
-      musicBtn.innerText = "🔇";
-      isPlaying = false;
+      music.play().then(() => { document.getElementById('musicToggle').innerText = "🔊"; }).catch(e => console.log(e));
     }
+  }, { once: true });
+
+  document.getElementById('musicToggle').onclick = () => {
+    if (music.paused) { music.play(); document.getElementById('musicToggle').innerText = "🔊"; }
+    else { music.pause(); document.getElementById('musicToggle').innerText = "🔇"; }
   }
 
-  // LOGIKA APLIKASI
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
   import { getFirestore, collection, addDoc, getDocs, query, where, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
   const firebaseConfig = { apiKey: "AIzaSyAbMn1tNPOnEiuv1UCKx-jLmp3khGjPdBQ", authDomain: "yunda-unchek.firebaseapp.com", projectId: "yunda-unchek", storageBucket: "yunda-unchek.firebasestorage.app", messagingSenderId: "553837941733", appId: "1:553837941733:web:cd2bca8e88cfb42922950c" };
@@ -185,22 +125,16 @@
   let basePrice = 0; let activePromos = {}; let isOffline = false;
   let flashEndTime = new Date().getTime() + (30 * 60 * 1000);
 
-  document.getElementById('btnWA').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo Admin YUNDA UNCHEK, saya mau tanya pesanan.")}`;
+  document.getElementById('btnWA').href = `https://wa.me/${WA_NUMBER}`;
 
   function startFlashSale() {
     document.getElementById('flashSaleBanner').style.display = 'block';
-    const timerEl = document.getElementById('flashTimer');
     setInterval(() => {
-      const now = new Date().getTime();
-      const distance = flashEndTime - now;
-      if (distance < 0) {
-        document.getElementById('flashSaleBanner').innerText = "🔥 FLASH SALE BERAKHIR!";
-        document.getElementById('flashSaleBanner').style.background = "gray";
-        return;
-      }
+      const distance = flashEndTime - new Date().getTime();
+      if (distance < 0) return;
       const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
       const s = Math.floor((distance % (1000 * 60)) / 1000);
-      timerEl.innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+      document.getElementById('flashTimer').innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
     }, 1000);
   }
   startFlashSale();
@@ -212,16 +146,14 @@
       document.getElementById('btnPesan').innerText = "SISTEM TUTUP (MAINTENANCE)";
       document.getElementById('btnPesan').disabled = true;
       document.getElementById('btnPesan').style.background = "gray";
+    } else {
+      isOffline = false;
+      document.getElementById('btnPesan').innerText = "Buat Pesanan";
+      document.getElementById('btnPesan').disabled = false;
+      document.getElementById('btnPesan').style.background = "linear-gradient(45deg, #ff6b81, #ff4757)";
     }
   }
   checkSystemStatus();
-
-  async function loadPromos() {
-    const snap = await getDocs(collection(db, "promos"));
-    activePromos = {};
-    snap.forEach(doc => { activePromos[doc.data().code] = doc.data().discount; });
-  }
-  loadPromos();
 
   window.updatePrice = function() {
     const item = document.getElementById('orderItem').value; const qty = parseInt(document.getElementById('orderQty').value) || 1; let hargaSatuan = 25000;
@@ -232,49 +164,35 @@
   window.applyPromo = async function() {
     const promo = document.getElementById('promoCode').value.toUpperCase(); 
     let finalPrice = basePrice;
-    
     const snap = await getDocs(collection(db, "promos"));
     activePromos = {};
     snap.forEach(doc => { activePromos[doc.data().code] = doc.data().discount; });
 
-    if (activePromos[promo]) { 
-      finalPrice = basePrice - (basePrice * (activePromos[promo] / 100)); 
-      document.getElementById('orderPrice').style.color = 'var(--success)'; 
-    } else if (promo.length > 0) { 
-      document.getElementById('orderPrice').style.color = 'var(--danger)'; 
-    } else { 
-      document.getElementById('orderPrice').style.color = 'var(--primary)'; 
-    }
+    if (activePromos[promo]) { finalPrice = basePrice - (basePrice * (activePromos[promo] / 100)); document.getElementById('orderPrice').style.color = 'var(--success)'; } 
+    else if (promo.length > 0) { document.getElementById('orderPrice').style.color = 'var(--danger)'; } 
+    else { document.getElementById('orderPrice').style.color = 'var(--primary)'; }
     document.getElementById('orderPrice').value = Math.round(finalPrice);
   }
   
   document.getElementById('orderItem').addEventListener('change', updatePrice); updatePrice();
-  const urlParams = new URLSearchParams(window.location.search); const refCode = urlParams.get('ref') || 'Langsung';
-
-  async function kirimNotifTelegram(nama, pesanan, harga) { 
-    const text = `🌸 *PESANAN BARU!* 🌸\n\n👤 Nama: ${nama}\n🍲 Pesanan: ${pesanan}\n💰 Total: Rp ${harga.toLocaleString('id-ID')}\n\nCek dashboard admin!`; 
-    const url = `https://api.telegram.org/bot${TG_TOKEN}/sendMessage?chat_id=${TG_CHAT_ID}&text=${encodeURIComponent(text)}&parse_mode=Markdown`; 
-    try { await fetch(url, { mode: 'no-cors' }); } catch(e) { console.error(e); } 
-  }
+  const refCode = new URLSearchParams(window.location.search).get('ref') || 'Langsung';
 
   window.buatPesanan = async function() {
     if(isOffline) return alert("Sistem sedang maintenance!");
     const btn = document.getElementById('btnPesan'); const nama = document.getElementById('buyerName').value; const email = document.getElementById('buyerEmail').value; const itemVal = document.getElementById('orderItem').value; const qty = document.getElementById('orderQty').value; const pesanan = itemVal + " (" + qty + " porsi)"; const promo = document.getElementById('promoCode').value.toUpperCase(); const harga = parseInt(document.getElementById('orderPrice').value);
-    if(!nama || !email || !pesanan || !harga) return alert("Isi semua data!"); if(harga < 20000) return alert("Minimal Rp 20.000!"); if(!email.includes('@')) return alert("Email tidak valid!");
+    if(!nama || !email || !pesanan || !harga) return alert("Isi semua data!"); if(harga < 20000) return alert("Minimal Rp 20.000!");
     
     btn.innerText = "Memproses..."; btn.disabled = true;
     try {
       await addDoc(collection(db, "pesanan"), { nama, email, pesanan, promo: promo || '-', harga, status: "pending", waktu: new Date(), ref: refCode });
-      await kirimNotifTelegram(nama, pesanan, harga);
-      
-      document.getElementById('btnWA').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo Admin, pesanan saya: " + pesanan + " Total: Rp " + harga)}`;
+      const text = `🌸 *PESANAN BARU!* 🌸\n\n👤 Nama: ${nama}\n🍲 Pesanan: ${pesanan}\n💰 Total: Rp ${harga.toLocaleString('id-ID')}`;
+      await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage?chat_id=${TG_CHAT_ID}&text=${encodeURIComponent(text)}&parse_mode=Markdown`, { mode: 'no-cors' });
       
       document.getElementById('konfirmasiNama').innerText = nama; document.getElementById('formArea').style.display = 'none'; document.getElementById('displayTotal').innerText = "Rp " + harga.toLocaleString('id-ID'); document.getElementById('qrisArea').style.display = 'block';
     } catch(e) { alert("Gagal: " + e.message); btn.innerText = "Buat Pesanan"; btn.disabled = false; }
   }
 
   window.copyTotal = function() { navigator.clipboard.writeText(document.getElementById('displayTotal').innerText).then(() => alert('Disalin!')); }
-
   window.openSpin = function() { document.getElementById('spinModal').style.display = 'flex'; }
   window.spinDiskon = function() {
     const btn = document.getElementById('btnSpin'); btn.disabled = true;
@@ -302,10 +220,8 @@
   window.lacakPesanan = async function() {
     const email = document.getElementById('trackEmail').value;
     if(!email) return alert("Masukkan email!");
-    const q = query(collection(db, "pesanan"), where("email", "==", email));
-    const snap = await getDocs(q);
-    const resDiv = document.getElementById('trackResult');
-    resDiv.style.display = 'block';
+    const snap = await getDocs(query(collection(db, "pesanan"), where("email", "==", email)));
+    const resDiv = document.getElementById('trackResult'); resDiv.style.display = 'block';
     if(snap.empty) { resDiv.innerText = "Pesanan tidak ditemukan."; resDiv.style.color = "var(--danger)"; return; }
     let latest = null; snap.forEach(doc => { const d = doc.data(); if(!latest || d.waktu.toMillis() > latest.waktu.toMillis()) latest = d; });
     resDiv.innerText = `Status: ${latest.status.toUpperCase()}`;
