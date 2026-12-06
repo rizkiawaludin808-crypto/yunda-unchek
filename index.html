@@ -7,32 +7,45 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0a0a0c; --card-bg: rgba(20, 20, 25, 0.3); --border: rgba(255, 255, 255, 0.1);
+    --bg: #0a0a0c; --card-bg: rgba(20, 20, 25, 0.4); --border: rgba(255, 255, 255, 0.1);
     --primary: #e5b87f; --primary-hover: #d4a373; --text-main: #ffffff;
     --text-muted: #a1a1aa; --success: #10b981; --danger: #ef4444;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-  body { background-color: var(--bg); color: var(--text-main); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 16px; position: relative; overflow: hidden; }
-  
-  /* Background pake link langsung biar pasti muncul */
-  body::before { 
-    content: ''; position: absolute; inset: 0; 
-    background-image: url('https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=1920&auto=format&fit=crop'); 
-    background-size: cover; background-position: center; opacity: 0.6; z-index: -2; 
-  }
-  body::after { 
-    content: ''; position: absolute; inset: 0; 
-    background: linear-gradient(to bottom, rgba(10,10,12,0.5), rgba(10,10,12,0.9)); 
-    z-index: -1; 
+  body { 
+    background-color: var(--bg); color: var(--text-main); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 16px; position: relative; overflow: hidden; 
+    background-image: url('background.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;
   }
 
-  .card { background: var(--card-bg); backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: 20px; padding: 24px 20px; width: 100%; max-width: 360px; z-index: 1; }
+  .card { background: var(--card-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid var(--border); border-radius: 20px; padding: 24px 20px; width: 100%; max-width: 360px; box-shadow: 0 16px 32px rgba(0,0,0,0.5); z-index: 1; }
   .header { text-align: center; margin-bottom: 20px; }
   h1 { font-size: 20px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px; }
   h1 span { color: var(--primary); }
   .subtitle { font-size: 11px; color: var(--text-muted); letter-spacing: 0.5px; }
-  .status-bar { display: flex; justify-content: center; align-items: center; background: rgba(229, 184, 127, 0.1); border: 1px solid rgba(229, 184, 127, 0.2); padding: 8px 12px; border-radius: 8px; margin-bottom: 16px; font-size: 11px; color: var(--success); }
-  .status-bar .dot { width: 6px; height: 6px; background: var(--success); border-radius: 50%; display: inline-block; margin-right: 6px; }
+  
+  .live-radar { background: rgba(0,0,0,0.6); border: 1px solid var(--primary); border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; overflow: hidden; position: relative; display: flex; align-items: center; gap: 8px; box-shadow: 0 0 15px rgba(229,184,127,0.2); }
+  .live-radar .dot-live { width: 8px; height: 8px; background: var(--danger); border-radius: 50%; box-shadow: 0 0 10px var(--danger); animation: blink 1s infinite; flex-shrink: 0; }
+  @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+  .ticker-wrap { flex: 1; overflow: hidden; white-space: nowrap; }
+  .ticker-move { display: inline-block; padding-left: 100%; animation: ticker 15s linear infinite; font-size: 10px; color: var(--text-main); }
+  @keyframes ticker { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-100%, 0, 0); } }
+
+  .fake-order-toast { position: fixed; bottom: 80px; left: 16px; background: rgba(20,20,25,0.95); backdrop-filter: blur(10px); border: 1px solid var(--border); border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.6); z-index: 100; display: flex; align-items: center; gap: 12px; transform: translateX(-150%); transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55); max-width: 280px; }
+  .fake-order-toast.show { transform: translateX(0); }
+  .fake-order-icon { background: var(--primary); color: #000; width: 36px; height: 36px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 18px; flex-shrink: 0; }
+  .fake-order-text { font-size: 11px; color: var(--text-main); line-height: 1.4; }
+  .fake-order-text b { color: var(--primary); }
+  .fake-order-text span { color: var(--text-muted); font-size: 9px; display: block; margin-top: 4px; }
+
+  .scarcity-bar { margin-bottom: 16px; }
+  .scarcity-text { font-size: 10px; color: var(--danger); font-weight: 600; margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .progress-bg { width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #ffc107, #ff4757); width: 80%; transition: width 2s ease; }
+
+  .viewer-count { text-align: center; font-size: 10px; color: #ffc107; margin-bottom: 12px; font-weight: 600; }
+
+  .status-bar { display: flex; justify-content: center; align-items: center; background: rgba(229, 184, 127, 0.1); border: 1px solid rgba(229, 184, 127, 0.2); padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 11px; }
+  .status-bar .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; margin-right: 6px; }
 
   .form-group { margin-bottom: 14px; }
   label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 6px; }
@@ -55,13 +68,25 @@
 <body>
 <audio id="bgMusic" loop><source src="lagu.mp3" type="audio/mpeg"></audio>
 <a href="#" id="btnWA" target="_blank" class="wa-float">💬</a>
+<div id="fakeOrderContainer"></div>
 
 <div class="card">
   <div class="header">
     <h1>YUNDA <span>UNCHEK</span></h1>
     <p class="subtitle">Premium Experience</p>
   </div>
-  <div class="status-bar"><div class="dot"></div> Admin Online</div>
+  
+  <div class="live-radar">
+    <div class="dot-live"></div>
+    <div class="ticker-wrap">
+      <div class="ticker-move" id="tickerText">Memuat aktivitas...</div>
+    </div>
+  </div>
+
+  <div class="viewer-count">🔥 <span id="viewerNum">42</span> orang sedang melihat menu ini</div>
+
+  <div class="status-bar" id="statusBar"><div class="dot" id="statusDot"></div> <span id="statusText">Memuat status...</span></div>
+  
   <div id="formArea">
     <div class="form-group"><label>Nama Lengkap</label><input type="text" id="buyerName" placeholder="Nama" required></div>
     <div class="form-group"><label>Alamat Email</label><input type="email" id="buyerEmail" placeholder="email@anda.com" required></div>
@@ -72,7 +97,13 @@
     
     <button class="btn-secondary" onclick="openSpin()">🎲 Spin Diskon</button>
     <button class="btn-primary" onclick="buatPesanan()" id="btnPesan">Konfirmasi Pesanan</button>
+
+    <div class="scarcity-bar">
+      <div class="scarcity-text"><span>⚠️ Sisa Slot Hari Ini:</span> <span id="slotText">3</span></div>
+      <div class="progress-bg"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
   </div>
+  
   <div id="qrisArea">
     <h3 style="color:var(--success); margin-bottom: 4px; font-size: 14px;">Pesanan Diterima</h3>
     <div class="total-box" onclick="copyTotal()"><div style="font-size: 10px; color: var(--text-muted);">Total Tagihan</div><div class="total-val" id="displayTotal">Rp 0</div></div>
@@ -90,13 +121,72 @@
 </div>
 
 <script type="module">
-  // 1. AUDIO AUTOPLAY
   const music = document.getElementById('bgMusic');
   document.body.addEventListener('click', () => { 
     if (music.paused) { music.play().catch(e => console.log("Autoplay diblokir.")); } 
   }, { once: true });
 
-  // 2. LOGIKA APLIKASI
+  const fakeNames = ["Budi", "Siti", "Andi", "Rina", "Joko", "Dewi", "Agus", "Putri", "Fajar", "Lestari", "Hendra", "Siska", "Rizky", "Indah", "Bayu", "Ayu", "Dodi", "Fitri", "Eko", "Maya"];
+  const fakeCities = ["Jakarta", "Surabaya", "Bandung", "Medan", "Semarang", "Makassar", "Palembang", "Tangerang", "Bekasi", "Depok", "Bogor", "Malang", "Yogyakarta", "Denpasar"];
+  const fakeItems = ["Uncek Spesial", "Uncek Jumbo", "Uncek Mix"];
+
+  let tickerIndex = 0;
+  function updateTicker() {
+    const user = fakeNames[Math.floor(Math.random() * fakeNames.length)];
+    const city = fakeCities[Math.floor(Math.random() * fakeCities.length)];
+    const item = fakeItems[Math.floor(Math.random() * fakeItems.length)];
+    const text = `🟢 ${user} (${city}) baru saja order ${item}!`;
+    document.getElementById('tickerText').innerText = text;
+    
+    const ticker = document.querySelector('.ticker-move');
+    ticker.style.animation = 'none';
+    ticker.offsetHeight; 
+    ticker.style.animation = 'ticker 15s linear infinite';
+  }
+  updateTicker();
+  setInterval(updateTicker, 15000);
+
+  function showFakeOrder() {
+    const name = fakeNames[Math.floor(Math.random() * fakeNames.length)];
+    const city = fakeCities[Math.floor(Math.random() * fakeCities.length)];
+    const item = fakeItems[Math.floor(Math.random() * fakeItems.length)];
+    const time = Math.floor(Math.random() * 5) + 1;
+    
+    const toast = document.createElement('div');
+    toast.className = 'fake-order-toast';
+    toast.innerHTML = `
+      <div class="fake-order-icon">🛒</div>
+      <div class="fake-order-text">
+        <b>${name}</b> dari ${city} membeli <b>${item}</b>!
+        <span>${time} menit yang lalu</span>
+      </div>
+    `;
+    
+    document.getElementById('fakeOrderContainer').appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 100);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 600); }, 5000);
+  }
+  setTimeout(showFakeOrder, 3000);
+  setInterval(showFakeOrder, 12000);
+
+  let viewers = 42;
+  setInterval(() => {
+    viewers += Math.floor(Math.random() * 7) - 3;
+    if (viewers < 25) viewers = 25;
+    if (viewers > 65) viewers = 65;
+    document.getElementById('viewerNum').innerText = viewers;
+  }, 4000);
+
+  let slots = 3;
+  function updateScarcity() {
+    document.getElementById('slotText').innerText = slots;
+    const percent = ((10 - slots) / 10) * 100;
+    document.getElementById('progressFill').style.width = percent + '%';
+    if(slots > 0) slots--; 
+  }
+  updateScarcity();
+  setInterval(updateScarcity, 60000);
+
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
   import { getFirestore, collection, addDoc, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
   const firebaseConfig = { apiKey: "AIzaSyAbMn1tNPOnEiuv1UCKx-jLmp3khGjPdBQ", authDomain: "yunda-unchek.firebaseapp.com", projectId: "yunda-unchek", storageBucket: "yunda-unchek.firebasestorage.app", messagingSenderId: "553837941733", appId: "1:553837941733:web:cd2bca8e88cfb42922950c" };
@@ -108,8 +198,30 @@
 
   async function checkSystemStatus() {
     const snap = await getDoc(doc(db, "config", "system"));
+    const statusText = document.getElementById('statusText');
+    const statusDot = document.getElementById('statusDot');
+    const btnPesan = document.getElementById('btnPesan');
+
     if(snap.exists() && snap.data().status === 'offline') {
-      isOffline = true; document.getElementById('btnPesan').innerText = "TUTUP"; document.getElementById('btnPesan').disabled = true;
+      isOffline = true; 
+      btnPesan.innerText = "TUTUP (MAINTENANCE)"; 
+      btnPesan.disabled = true;
+      btnPesan.style.background = "gray";
+      
+      statusText.innerText = "Admin Offline";
+      statusText.style.color = "#ef4444";
+      statusDot.style.background = "#ef4444";
+      statusDot.style.boxShadow = "0 0 10px #ef4444";
+    } else {
+      isOffline = false;
+      btnPesan.innerText = "Konfirmasi Pesanan";
+      btnPesan.disabled = false;
+      btnPesan.style.background = "var(--primary)";
+      
+      statusText.innerText = "Admin Online";
+      statusText.style.color = "#10b981";
+      statusDot.style.background = "#10b981";
+      statusDot.style.boxShadow = "0 0 10px #10b981";
     }
   }
   checkSystemStatus();
